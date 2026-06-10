@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { Cormorant_Garamond, Source_Serif_4, Inter, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './globals.css';
 import LayoutShell from '@/components/LayoutShell';
+import PaletteSwitcher from '@/components/PaletteSwitcher';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -141,6 +142,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
         <LayoutShell>{children}</LayoutShell>
+        {process.env.NODE_ENV === 'development' && <PaletteSwitcher />}
       </body>
       {/* Google Analytics */}
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-P2ES74JTEZ" strategy="afterInteractive" />

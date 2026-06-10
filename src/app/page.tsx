@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAllSongsFromDB } from '@/lib/songs-db';
 import ScrollReveal from '@/components/ScrollReveal';
+import Ridgeline from '@/components/Ridgeline';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +19,8 @@ export default async function HomePage() {
           <span className="issue-tag" style={{ textAlign: 'right' }}>Est. 2026 · Tehri Garhwal</span>
         </div>
       </div>
+      <div className="textile-band textile-band--inset" aria-hidden="true" />
+      <div style={{ height: '20px' }} />
 
       {/* Hero Banner */}
       <section className="inset-banner inset-banner--centered">
@@ -54,7 +57,7 @@ export default async function HomePage() {
                     <img src={featured[0].image} alt={featured[0].title} />
                   </div>
                   <div className="card-featured-primary-content">
-                    <span className="article-number">No. 01</span>
+                    <span className="article-number">01</span>
                     <p className="card-meta">{featured[0].region}</p>
                     <h3>{featured[0].title}</h3>
                     <p className="devanagari">{featured[0].title_devanagari}</p>
@@ -68,7 +71,7 @@ export default async function HomePage() {
                   <div className="song-card" style={{ height: '100%' }}>
                     <img src={featured[1].image} alt={featured[1].title} />
                     <div className="song-card-content">
-                      <span className="article-number">No. 02</span>
+                      <span className="article-number">02</span>
                       <h4>{featured[1].title}</h4>
                       <p className="devanagari">{featured[1].title_devanagari}</p>
                       <p className="card-meta">{featured[1].region}</p>
@@ -85,7 +88,7 @@ export default async function HomePage() {
                   <div className="song-card">
                     <img src={song.image} alt={song.title} />
                     <div className="song-card-content">
-                      <span className="article-number">No. {String(i + 1).padStart(2, '0')}</span>
+                      <span className="article-number">{String(i + 1).padStart(2, '0')}</span>
                       <h4>{song.title}</h4>
                       <p className="devanagari">{song.title_devanagari}</p>
                       <p className="card-meta">{song.region}</p>
@@ -126,7 +129,7 @@ export default async function HomePage() {
                 <div className="song-card">
                   <img src={song.image} alt={song.title} />
                   <div className="song-card-content">
-                    <span className="article-number">No. {String(i + 1).padStart(2, '0')}</span>
+                    <span className="article-number">{String(i + 1).padStart(2, '0')}</span>
                     <h4>{song.title}</h4>
                     <p className="devanagari">{song.title_devanagari}</p>
                     <p className="card-meta">{song.region}</p>
@@ -139,10 +142,8 @@ export default async function HomePage() {
         </section>
       </ScrollReveal>
 
-      {/* Ornamental divider */}
-      <div className="ornament">
-        <span>❦</span>
-      </div>
+      {/* Ridgeline divider — ranges in haze */}
+      <Ridgeline />
 
       {/* About Strip */}
       <ScrollReveal>
@@ -165,6 +166,7 @@ export default async function HomePage() {
       </ScrollReveal>
 
       {/* Bottom CTA */}
+      <Ridgeline />
       <ScrollReveal>
         <section className="bottom-cta">
           <span className="section-label" style={{ marginLeft: 'auto', marginRight: 'auto', display: 'inline-block' }}>Join the Archive</span>

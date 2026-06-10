@@ -2,36 +2,44 @@
 
 /* ============================================
    DESIGN SYSTEM — Himalaya Folk
-   "The Field Journal of the Himalayas"
-   editorial · paper · earth · warm ink
+   "A bhojpatra manuscript of the Himalayas"
+   birch-bark paper · buransh red · deodar green · dusk slate
    ============================================ */
 
 :root {
-  /* Paper & ink */
-  --paper: #F8F4EC;
-  --paper-deep: #F0EAD9;
-  --paper-warm: #FAF6EE;
+  /* Bhojpatra paper & ink */
+  --paper: #F7F3EA;
+  --paper-deep: #EFE8D8;
+  --paper-warm: #FBF7EE;
   --white: #FFFEFB;
 
   /* Ink scale — warm, never pure black */
-  --ink: #2A1F0F;
-  --ink-soft: #5A4A36;
+  --ink: #261A0E;
+  --ink-soft: #57483A;
   --ink-faint: #8A7A60;
-  --ink-rule: #D8CFB8;
+  --ink-rule: #D9D0BA;
 
-  /* Earth accents */
-  --terracotta: #A85528;
-  --terracotta-deep: #803D1A;
-  --terracotta-soft: #C77A4F;
+  /* PALETTE A — "Buransh & Deodar" (default)
+     rhododendron red · deep pine · dusk-ridge slate */
+  --buransh: #A4282E;
+  --buransh-deep: #7E1E23;
+  --buransh-soft: #C05B58;
+  --deodar: #41523F;
+  --slate: #5C7186;
   --gold: #B8893E;
   --gold-soft: #D9B473;
+
+  /* Aliases — all existing styles route through these */
+  --terracotta: var(--buransh);
+  --terracotta-deep: var(--buransh-deep);
+  --terracotta-soft: var(--buransh-soft);
 
   /* Legacy aliases — keep existing classes working */
   --text: var(--ink-soft);
   --text-nav: var(--ink);
   --text-dark: var(--ink);
-  --accent: var(--terracotta);
-  --accent-hover: var(--terracotta-deep);
+  --accent: var(--buransh);
+  --accent-hover: var(--buransh-deep);
   --card-bg: #1F160A;
   --card-stats: rgba(248, 244, 236, 0.55);
   --footer-bg: #1F160A;
@@ -80,6 +88,40 @@
   --color-border: var(--border);
 }
 
+/* PALETTE B — "Dusk Ridge"
+   brighter crimson · indigo-slate secondary · cooler paper */
+html.palette-b {
+  --paper: #F5F2EC;
+  --paper-deep: #ECE7DC;
+  --paper-warm: #FAF8F2;
+  --ink: #211C14;
+  --ink-soft: #524A3E;
+  --ink-rule: #D6D1C4;
+  --buransh: #B03A36;
+  --buransh-deep: #872A27;
+  --buransh-soft: #C96A64;
+  --deodar: #4A5A74;
+  --slate: #6B7E96;
+  --gold: #C09A55;
+}
+
+/* PALETTE C — "High Meadow"
+   madder red · moss green · river teal · warmest ivory */
+html.palette-c {
+  --paper: #F9F5EC;
+  --paper-deep: #F1EBDB;
+  --paper-warm: #FCF9F1;
+  --ink: #2B2013;
+  --ink-soft: #5C4D3C;
+  --ink-rule: #DDD3BD;
+  --buransh: #9E3B33;
+  --buransh-deep: #782B25;
+  --buransh-soft: #BC6A5E;
+  --deodar: #5A6B4A;
+  --slate: #46707A;
+  --gold: #B98F45;
+}
+
 /* ============================================
    RESET & BASE
    ============================================ */
@@ -95,7 +137,7 @@ html {
 }
 
 body {
-  background: var(--paper);
+  background-color: var(--paper);
   color: var(--ink-soft);
   font-family: var(--font-body);
   font-weight: 400;
@@ -105,12 +147,10 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
 
-  /* Subtle paper grain — barely there */
-  background-image:
-    radial-gradient(circle at 25% 15%, rgba(168, 85, 40, 0.012) 0%, transparent 50%),
-    radial-gradient(circle at 75% 85%, rgba(184, 137, 62, 0.012) 0%, transparent 50%);
-  background-attachment: fixed;
+  /* Bhojpatra grain — birch-bark manuscript texture, just perceptible */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28 0 0 0 0 0.22 0 0 0 0 0.14 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -413,8 +453,7 @@ p.has-dropcap::first-letter {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--ink-rule);
+  padding-bottom: 14px;
 }
 
 @media (max-width: 640px) {
@@ -480,6 +519,7 @@ p.has-dropcap::first-letter {
 }
 
 .nav-links a {
+  white-space: nowrap;
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 400;
@@ -1016,15 +1056,6 @@ p.has-dropcap::first-letter {
   position: relative;
 }
 
-.bottom-cta::before {
-  content: '⁂';
-  display: block;
-  margin: 0 auto 32px;
-  color: var(--terracotta);
-  font-size: 16px;
-  letter-spacing: 0.6em;
-  opacity: 0.5;
-}
 
 .bottom-cta h2 {
   font-family: var(--font-display);
@@ -3280,4 +3311,165 @@ p.has-dropcap::first-letter {
   .admin-page-header {
     flex-direction: column;
   }
+}
+
+/* ============================================
+   HIMALAYAN ELEMENTS
+   ridgelines · textile bands · mobile lyrics
+   ============================================ */
+
+/* Layered ridgeline divider */
+.ridgeline {
+  max-width: var(--content-width);
+  margin: 24px auto 0;
+  padding: 0 40px;
+  line-height: 0;
+}
+
+.ridgeline svg {
+  width: 100%;
+  height: 72px;
+  display: block;
+}
+
+/* Woven textile band — zigzag strip from Himalayan weaving */
+.textile-band {
+  height: 7px;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  background:
+    linear-gradient(135deg, var(--buransh) 25%, transparent 25%) -4px 0 / 8px 8px repeat-x,
+    linear-gradient(225deg, var(--buransh) 25%, transparent 25%) -4px 0 / 8px 8px repeat-x;
+  opacity: 0.4;
+}
+
+.textile-band--inset {
+  margin: 0 40px;
+  max-width: none;
+}
+
+@media (min-width: 1160px) {
+  .textile-band--inset {
+    max-width: calc(var(--content-width) - 80px);
+    margin: 0 auto;
+  }
+}
+
+/* ============================================
+   LYRICS — responsive reading
+   desktop: columns · phone: verse-paired
+   ============================================ */
+
+.lyrics-mobile {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .lyrics-desktop {
+    display: none !important;
+  }
+
+  .lyrics-mobile {
+    display: block;
+    margin-bottom: 56px;
+  }
+}
+
+/* Sticky language tabs */
+.lyrics-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+  padding: 14px 0 12px;
+  margin-bottom: 20px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.lyrics-tab {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  border: 1px solid var(--ink-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lyrics-tab.active {
+  background: var(--buransh);
+  border-color: var(--buransh);
+  color: var(--paper-warm);
+}
+
+/* Verse pairs — original + translation together */
+.lyric-pair {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.lyric-pair:last-child {
+  border-bottom: none;
+}
+
+.lyric-pair-original {
+  text-align: left;
+  font-family: var(--font-devanagari);
+  font-size: 18px;
+  line-height: 1.95;
+  color: var(--ink);
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+
+.lyric-pair-translation {
+  text-align: left;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  white-space: pre-line;
+  padding-left: 14px;
+  border-left: 2px solid var(--buransh-soft);
+}
+
+/* Sequential fallback when verse counts differ */
+.lyrics-seq-block {
+  margin-bottom: 40px;
+}
+
+.lyrics-seq-block h3 {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--buransh);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.lyrics-seq-block .lyrics-text {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-line;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.lyrics-seq-block .lyrics-text-original {
+  font-family: var(--font-devanagari);
+  font-size: 18px;
+  color: var(--ink);
 }

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllFolkSongsFromDB, getFolkSongBySlug } from '@/lib/folk-songs-db';
 import FolkSongDetailClient from './FolkSongDetailClient';
+import LyricsView from '@/components/LyricsView';
 
 export const dynamic = 'force-dynamic';
 
@@ -139,28 +140,14 @@ export default async function FolkSongDetailPage({
           ))}
         </div>
 
-        {/* Lyrics */}
+        {/* Lyrics — columns on desktop, verse-paired on phone */}
         {(song.lyrics_original || song.lyrics_english || song.lyrics_hindi) && (
-          <div className="lyrics-columns">
-            {song.lyrics_original && (
-              <div className="lyrics-column">
-                <h3>Pahadi</h3>
-                <div className="lyrics-text">{song.lyrics_original}</div>
-              </div>
-            )}
-            {song.lyrics_english && (
-              <div className="lyrics-column">
-                <h3>English</h3>
-                <div className="lyrics-text">{song.lyrics_english}</div>
-              </div>
-            )}
-            {song.lyrics_hindi && (
-              <div className="lyrics-column">
-                <h3>Hindi</h3>
-                <div className="lyrics-text">{song.lyrics_hindi}</div>
-              </div>
-            )}
-          </div>
+          <LyricsView
+            original={song.lyrics_original}
+            english={song.lyrics_english}
+            hindi={song.lyrics_hindi}
+            originalLabel="Garhwali"
+          />
         )}
 
         {/* Glossary */}

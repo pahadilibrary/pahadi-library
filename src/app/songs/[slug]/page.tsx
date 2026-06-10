@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllSongsFromDB, getSongBySlug } from '@/lib/songs-db';
 import SongDetailClient from './SongDetailClient';
+import LyricsView from '@/components/LyricsView';
 
 export const dynamic = 'force-dynamic';
 
@@ -137,7 +138,7 @@ export default async function SongDetailPage({
 
       {/* Banner */}
       <section className="song-detail-banner">
-        <img src={song.image} alt={song.title} />
+        {song.image ? <img src={song.image} alt={song.title} /> : null}
         <div className="song-detail-banner-content">
           <span className="occasion-label">{song.occasion}</span>
           <h1>{song.title}</h1>
@@ -163,28 +164,14 @@ export default async function SongDetailPage({
           ))}
         </div>
 
-        {/* Lyrics — 3 column side-by-side */}
+        {/* Lyrics — columns on desktop, verse-paired on phone */}
         {(song.lyrics_original || song.lyrics_english || song.lyrics_hindi) && (
-          <div className="lyrics-columns">
-            {song.lyrics_original && (
-              <div className="lyrics-column">
-                <h3>{originalLang}</h3>
-                <div className="lyrics-text">{song.lyrics_original}</div>
-              </div>
-            )}
-            {song.lyrics_english && (
-              <div className="lyrics-column">
-                <h3>English</h3>
-                <div className="lyrics-text">{song.lyrics_english}</div>
-              </div>
-            )}
-            {song.lyrics_hindi && (
-              <div className="lyrics-column">
-                <h3>Hindi</h3>
-                <div className="lyrics-text">{song.lyrics_hindi}</div>
-              </div>
-            )}
-          </div>
+          <LyricsView
+            original={song.lyrics_original}
+            english={song.lyrics_english}
+            hindi={song.lyrics_hindi}
+            originalLabel={originalLang}
+          />
         )}
 
         {/* Glossary of Pahadi Terms */}
@@ -225,7 +212,7 @@ export default async function SongDetailPage({
               {related.map((r) => (
                 <Link key={r.slug} href={`/songs/${r.slug}`}>
                   <div className="song-card">
-                    <img src={r.image} alt={r.title} />
+                    {r.image ? <img src={r.image} alt={r.title} /> : null}
                     <div className="song-card-content">
                       <h4>{r.title}</h4>
                       <p className="devanagari">{r.title_devanagari}</p>
