@@ -2,21 +2,22 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllSongsFromDB, getSongBySlug } from '@/lib/songs-db';
-import SongDetailClient from './SongDetailClient';
+import { REGIONS, languageOf, regionOf } from '@/lib/regions';
 import LyricsView from '@/components/LyricsView';
+import SongCard from '@/components/SongCard';
 
 export const dynamic = 'force-dynamic';
 
 const siteUrl = 'https://himalayafolk.com';
 
 function getOriginalLang(region: string, language?: string) {
-  if (language && language.trim()) return language.trim();
-  const r = (region || '').toLowerCase();
-  if (r.includes('garhwal')) return 'Garhwali';
-  if (r.includes('kumaon')) return 'Kumaoni';
-  if (r.includes('jaunsar')) return 'Jaunsari';
-  return 'Pahadi';
+  return languageOf({ region, language });
 }
+
+const LANG_CODES: Record<string, string> = {
+  Garhwali: 'gbm', Kumaoni: 'kfy', Jaunsari: 'jns', Kashmiri: 'ks', Dogri: 'doi',
+  Kangri: 'xnr', Mandeali: 'mjl', Kinnauri: 'kfk', Nepali: 'ne',
+};
 
 export async function generateMetadata({
   params,
@@ -81,40 +82,51 @@ export default async function SongDetailPage({
 
   // Language the admin set for this song, or a guess from the region
   const originalLang = getOriginalLang(song.region, song.language);
+  const langCode = LANG_CODES[originalLang] ?? 'hi';
 
-  // Get related songs (same occasion, excluding current)
+  // Related: same valley first, then the rest of the archive
   const allSongs = await getAllSongsFromDB();
-  const related = allSongs
-    .filter((s) => s.slug !== slug && s.occasion === song.occasion)
-    .slice(0, 3);
+  const here = regionOf(song);
+  const others = allSongs.filter((s) => s.slug !== slug);
+  const related = [
+    ...others.filter((s) => here && regionOf(s) === here),
+    ...others.filter((s) => !here || regionOf(s) !== here),
+  ].slice(0, 3);
+  const regionName = REGIONS.find((r) => r.key === here)?.name;
+
+  const songUrl = `${siteUrl}/songs/${slug}`;
+  const facts = [
+    { label: 'Language', value: originalLang },
+    { label: 'Region', value: song.region },
+    { label: 'District', value: song.district },
+    { label: 'Sung at', value: song.occasion },
+    { label: 'Shared by', value: [song.contributor_name, song.contributor_village].filter(Boolean).join(', ') },
+  ].filter((f) => f.value && f.value.trim());
 
   // JSON-LD structured data for search engines
-  // ISO 639-3 language codes for Himalayan languages
-  const langCode = originalLang === 'Garhwali' ? 'gbm' : originalLang === 'Kumaoni' ? 'kfy' : originalLang === 'Jaunsari' ? 'jns' : 'hi';
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MusicComposition',
     name: song.title,
     alternateName: song.title_devanagari,
-    description: song.cultural_context || `A ${song.occasion.toLowerCase()} ${originalLang} folk song from ${song.region}, Uttarakhand.`,
+    description: song.cultural_context || `A ${originalLang} folk song from ${song.region || 'the Western Himalaya'}.`,
     genre: `${originalLang} Folk`,
-    musicalKey: song.occasion,
     inLanguage: langCode,
     lyrics: song.lyrics_original ? {
       '@type': 'CreativeWork',
       text: song.lyrics_original,
       inLanguage: langCode,
     } : undefined,
-    image: song.image,
-    contributor: {
+    image: song.image || undefined,
+    composer: song.artist ? { '@type': 'Person', name: song.artist } : undefined,
+    contributor: song.contributor_name ? {
       '@type': 'Person',
       name: song.contributor_name,
       address: song.contributor_village,
-    },
+    } : undefined,
     spatialCoverage: {
       '@type': 'Place',
-      name: `${song.district}, ${song.region}, Uttarakhand, India`,
+      name: [song.district, song.region, 'India'].filter(Boolean).join(', '),
     },
     isPartOf: {
       '@type': 'MusicPlaylist',
@@ -129,7 +141,7 @@ export default async function SongDetailPage({
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
       { '@type': 'ListItem', position: 2, name: 'Songs', item: `${siteUrl}/songs` },
-      { '@type': 'ListItem', position: 3, name: song.title, item: `${siteUrl}/songs/${slug}` },
+      { '@type': 'ListItem', position: 3, name: song.title, item: songUrl },
     ],
   };
 
@@ -138,116 +150,126 @@ export default async function SongDetailPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
-      {/* Banner */}
-      <section className="song-detail-banner">
-        {song.image ? <img src={song.image} alt={song.title} /> : null}
-        <div className="song-detail-banner-content">
-          <span className="occasion-label">{song.occasion}</span>
-          <h1>{song.title}</h1>
-          {song.artist ? <p className="song-banner-artist">{song.artist}</p> : null}
+      {/* The song's own cover, mounted, with itself blurred into mist behind */}
+      <section className="hf-song-hero">
+        {song.image ? (
+          <div className="hf-song-backdrop" aria-hidden="true">
+            <img src={song.image} alt="" />
+          </div>
+        ) : null}
+        <div className="hf-wrap">
+          <div className="hf-song-cover">
+            <div className="hf-card-mat">
+              {song.image ? (
+                <img src={song.image} alt={`Cover for ${song.title}`} />
+              ) : (
+                <div className="hf-card-blank" aria-hidden="true">
+                  <svg viewBox="0 0 120 60" preserveAspectRatio="none">
+                    <path d="M0 50 L22 30 L36 40 L58 14 L78 36 L94 24 L120 44 L120 60 L0 60 Z" />
+                  </svg>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="hf-song-info">
+            <Link href="/songs" className="hf-label" style={{ textDecoration: 'none' }}>← All songs</Link>
+            <h1>{song.title.trim()}</h1>
+            {song.artist?.trim() ? <p className="hf-song-artist">{song.artist.trim()}</p> : null}
+            {facts.length > 0 && (
+              <dl className="hf-song-facts">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {song.audio_url ? (
+              <audio className="hf-audio" controls preload="none" src={song.audio_url}>
+                Your browser can&apos;t play this recording.
+              </audio>
+            ) : null}
+          </div>
         </div>
       </section>
 
-      {/* Body */}
-      <div className="song-detail-body">
-        {/* Meta strip — only show filled fields */}
-        <div className="song-meta-strip">
-          {[
-            { label: 'Artist', value: song.artist },
-            { label: 'Region', value: song.region },
-            { label: 'District', value: song.district },
-            { label: 'Occasion', value: song.occasion },
-            { label: 'Contributor', value: [song.contributor_name, song.contributor_village].filter(Boolean).join(', ') },
-          ].filter(item => item.value?.trim()).map((item) => (
-            <div key={item.label} className="meta-item">
-              <p className="meta-label">{item.label}</p>
-              <p className="meta-value">{item.value}</p>
-            </div>
-          ))}
-        </div>
+      <div className="hf-song-body">
+        <div className="hf-wrap">
+          {(song.lyrics_original || song.lyrics_english || song.lyrics_hindi) && (
+            <LyricsView
+              original={song.lyrics_original}
+              english={song.lyrics_english}
+              hindi={song.lyrics_hindi}
+              originalLabel={originalLang}
+            />
+          )}
 
-        {/* Lyrics — columns on desktop, verse-paired on phone */}
-        {(song.lyrics_original || song.lyrics_english || song.lyrics_hindi) && (
-          <LyricsView
-            original={song.lyrics_original}
-            english={song.lyrics_english}
-            hindi={song.lyrics_hindi}
-            originalLabel={originalLang}
-          />
-        )}
-
-        {/* Glossary of Pahadi Terms */}
-        {song.glossary && song.glossary.length > 0 && (
-          <div className="glossary-section">
-            <span className="section-label">Pahadi Glossary</span>
-            <h3 style={{ marginBottom: '6px', marginTop: '4px' }}>Words That Cannot Be Translated</h3>
-            <p className="glossary-intro">
-              Some Pahadi words carry meanings that no single English or Hindi word can capture. Here are the key terms from this song.
-            </p>
-            <div className="glossary-grid">
-              {song.glossary.map((entry, i) => (
-                <div key={i} className="glossary-card">
-                  <div className="glossary-transliteration">{entry.transliteration || entry.word}</div>
-                  <div className="glossary-meaning">{entry.meaning}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Cultural Context — collapsible */}
-        {song.cultural_context && (
-          <SongDetailClient
-            culturalContext={song.cultural_context}
-            songTitle={song.title}
-            audioUrl={song.audio_url}
-          />
-        )}
-
-        {/* Related Songs */}
-        {related.length > 0 && (
-          <div className="related-section">
-            <span className="section-label">Related Songs</span>
-            <h3 style={{ marginBottom: '28px', marginTop: '8px' }}>More {song.occasion} Songs</h3>
-            <div className="card-grid-3">
-              {related.map((r) => (
-                <Link key={r.slug} href={`/songs/${r.slug}`}>
-                  <div className="song-card">
-                    {r.image ? <img src={r.image} alt={r.title} /> : null}
-                    <div className="song-card-content">
-                      <h4>{r.title}</h4>
-                      {r.artist ? <p className="card-artist">{r.artist}</p> : null}
-                    </div>
+          {/* Words that don't translate — margin notes */}
+          {song.glossary && song.glossary.length > 0 && (
+            <section className="hf-words" aria-labelledby="words-heading">
+              <span className="hf-label">Glossary</span>
+              <h2 id="words-heading" className="hf-h2" style={{ marginTop: 10, fontSize: 'clamp(34px, 4vw, 48px)' }}>
+                Words that don&apos;t translate
+              </h2>
+              <div className="hf-words-grid">
+                {song.glossary.map((entry, i) => (
+                  <div key={i} className="hf-word">
+                    <p className="hf-word-term">{entry.transliteration || entry.word}</p>
+                    <p className="hf-word-meaning">{entry.meaning}</p>
                   </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+                ))}
+              </div>
+            </section>
+          )}
 
-        {/* Contributor bar */}
-        <div className="song-contributor-bar">
-          <div>
-            <span className="section-label">Contributed by</span>
-            <p style={{ fontFamily: 'var(--font-heading)', fontSize: '17px', fontWeight: 400, color: 'var(--text)', marginTop: '4px' }}>
-              {song.contributor_name}
-            </p>
-            <p style={{ fontSize: '13px', color: 'var(--text)' }}>{song.contributor_village}</p>
-          </div>
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+          {/* The story behind the song */}
+          {song.cultural_context?.trim() && (
+            <section className="hf-story" aria-labelledby="story-heading">
+              <div className="hf-story-side">
+                <span className="hf-label">The story</span>
+                <h2 id="story-heading" className="hf-h2" style={{ fontSize: 'clamp(34px, 4vw, 48px)' }}>Behind the song</h2>
+                <p className="hf-hand">when it&apos;s sung, and why</p>
+              </div>
+              <div className="hf-story-text">{song.cultural_context.trim()}</div>
+            </section>
+          )}
+
+          <div className="hf-share">
+            <p className="hf-hand">pass it on to someone from home</p>
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Check out "${song.title}" on Himalaya Folk`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`${song.title.trim()} — lyrics and translation on Himalaya Folk: ${songUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="share-btn"
+              className="hf-btn hf-btn--ghost"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.649-1.516A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.09 0-4.037-.648-5.642-1.756l-.405-.24-2.758.9.87-2.7-.264-.42A9.72 9.72 0 0 1 2.25 12c0-5.385 4.365-9.75 9.75-9.75S21.75 6.615 21.75 12s-4.365 9.75-9.75 9.75z"/></svg>
-              Share
+              Share on WhatsApp
             </a>
-            <Link href="/songs" className="btn-outline">All Songs</Link>
           </div>
         </div>
       </div>
+
+      {related.length > 0 && (
+        <>
+          <div className="hf-roof" aria-hidden="true" />
+          <section className="hf-wool">
+            <div className="hf-wrap">
+              <div className="hf-section-head">
+                <div>
+                  <span className="hf-label">Keep listening</span>
+                  <h2 className="hf-h2">{regionName ? `More from ${regionName}` : 'More songs'}</h2>
+                </div>
+                <Link href="/songs" className="hf-link">All songs →</Link>
+              </div>
+              <div className="hf-grid">
+                {related.map((r) => (
+                  <SongCard key={r.slug} song={r} />
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </>
   );
 }

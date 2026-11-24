@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import styles from './Footer.module.css';
+import { LogoMark } from './Navbar';
 
+/** Every page ends at nightfall: the ridges rise and the archive closes under the stars. */
 export default function Footer() {
-  const [email, setEmail] = useState<string>('');
-  const [subscribed, setSubscribed] = useState<boolean>(false);
-  const [error, setError] = useState<string>('');
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [error, setError] = useState('');
 
   async function handleSubscribe(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,11 +25,9 @@ export default function Footer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-
       if (res.ok) {
         setSubscribed(true);
         setEmail('');
-        setTimeout(() => setSubscribed(false), 4000);
       } else {
         setError('Something went wrong. Please try again.');
       }
@@ -37,84 +36,78 @@ export default function Footer() {
     }
   }
 
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className={styles.footer}>
-      <div className={styles.footerContainer}>
-        <div className={styles.footerGrid}>
-          {/* Left Section: About */}
-          <div className={styles.footerSection}>
-            <h3>Himalaya Folk</h3>
-            <p>
-              A community-built digital archive preserving the songs and living culture of the Himalayas. Celebrating the musical heritage of the mountains.
-            </p>
-            <div className={styles.footerLinks}>
-              <Link href="/">Home</Link>
-              <Link href="/songs">Songs</Link>
-              <Link href="/about">About</Link>
-              <Link href="/contribute">Contribute</Link>
-            </div>
-          </div>
+    <footer className="hf-night">
+      <svg className="hf-night-ridges" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110 L120 74 L230 100 L360 52 L480 92 L620 40 L760 86 L900 48 L1040 84 L1180 56 L1320 92 L1440 68 L1440 200 L0 200 Z" fill="#5C7186" opacity="0.28" />
+        <path d="M0 146 L140 108 L260 138 L400 96 L540 134 L680 100 L820 140 L960 106 L1100 142 L1240 112 L1440 140 L1440 200 L0 200 Z" fill="#26323A" />
+        <path d="M0 182 L160 150 L300 176 L460 144 L620 174 L780 150 L940 178 L1100 152 L1260 176 L1440 158 L1440 200 L0 200 Z" fill="#0F141B" />
+      </svg>
 
-          {/* Right Section: Subscribe */}
-          <div className={styles.footerSection}>
-            <h3>Stay Connected</h3>
-            <p>
-              Get updates on new songs and cultural stories from the Himalayas. Join our growing community.
-            </p>
-            <div className={styles.subscribeBox}>
-              {subscribed ? (
-                <p className={`${styles.statusMessage} ${styles.success}`}>
-                  ✓ Thank you for subscribing! Check your inbox.
-                </p>
-              ) : (
-                <form className={styles.subscribeForm} onSubmit={handleSubscribe}>
-                  <input
-                    type="email"
-                    placeholder="your@email.com"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setError('');
-                    }}
-                    required
-                  />
-                  {error && <p className={`${styles.statusMessage} ${styles.error}`}>{error}</p>}
-                  <button type="submit">Subscribe</button>
-                </form>
-              )}
-            </div>
-          </div>
+      <div className="hf-night-sky">
+        <span className="hf-star" style={{ left: '8%', top: '18%' }} />
+        <span className="hf-star" style={{ left: '21%', top: '52%' }} />
+        <span className="hf-star" style={{ left: '34%', top: '12%' }} />
+        <span className="hf-star" style={{ left: '57%', top: '40%' }} />
+        <span className="hf-star" style={{ left: '71%', top: '10%' }} />
+        <span className="hf-star" style={{ left: '84%', top: '46%' }} />
+        <span className="hf-star" style={{ left: '93%', top: '22%' }} />
+        <svg className="hf-moon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 3 A8 8 0 1 0 21 15 A6.5 6.5 0 0 1 15 3 Z" fill="currentColor" />
+        </svg>
+
+        <div className="hf-night-cta">
+          <p className="hf-hand">a song your grandmother sang?</p>
+          <h2>Know a song from your village?</h2>
+          <Link href="/contribute" className="hf-btn hf-btn--gold">Share a song</Link>
+        </div>
+      </div>
+
+      <div className="hf-night-grid">
+        <div className="hf-night-brand">
+          <Link href="/" className="hf-logo hf-logo--night">
+            <LogoMark />
+            <span>Himalaya Folk</span>
+          </Link>
+          <p>Folk songs of the Western Himalaya, from Kashmir to Kumaon — translated with care.</p>
         </div>
 
-        {/* Bottom Section */}
-        <div className={styles.footerBottom}>
-          <div>
-            <span className={styles.footerCopyright}>
-              Made with ❤️ in Uttarakhand • © {currentYear} Himalaya Folk
-            </span>
-            <div className={styles.footerContactSpacing}>
-              <a 
-                href="mailto:connect@pahadilibrary.com"
-                className={styles.footerContactEmail}
-              >
-                connect@pahadilibrary.com
-              </a>
-            </div>
-          </div>
-          <div className={styles.footerSocial}>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-              YouTube
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-              Instagram
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-              Twitter
-            </a>
-          </div>
+        <nav aria-label="Footer" className="hf-night-links">
+          <Link href="/songs">Songs</Link>
+          <Link href="/folk-songs">Folk Songs</Link>
+          <Link href="/field-notes">Field Notes</Link>
+          <Link href="/about">About</Link>
+          <Link href="/contribute">Contribute</Link>
+        </nav>
+
+        <div className="hf-night-letter">
+          <p className="hf-night-letter-title">New songs, by email</p>
+          {subscribed ? (
+            <p className="hf-night-status">Thank you — you&apos;re on the list.</p>
+          ) : (
+            <form onSubmit={handleSubscribe} className="hf-night-form">
+              <label htmlFor="footer-email" className="hf-visually-hidden">Email address</label>
+              <input
+                id="footer-email"
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => { setEmail(e.target.value); setError(''); }}
+                required
+              />
+              <button type="submit">Subscribe</button>
+            </form>
+          )}
+          {error ? <p className="hf-night-status hf-night-status--error">{error}</p> : null}
         </div>
+      </div>
+
+      <div className="hf-night-bottom">
+        <span>© {new Date().getFullYear()} Himalaya Folk · Made in Tehri Garhwal</span>
+        <span className="hf-night-social">
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </span>
       </div>
     </footer>
   );

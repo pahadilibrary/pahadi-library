@@ -47,10 +47,11 @@
   --bg: var(--paper);
 
   /* Typography stack */
-  --font-display: var(--font-display, 'Cormorant Garamond'), 'EB Garamond', Georgia, serif;
-  --font-body: var(--font-body, 'Source Serif 4'), 'Source Serif Pro', Georgia, serif;
-  --font-ui: var(--font-ui, 'Inter'), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-devanagari: var(--font-devanagari, 'Tiro Devanagari Hindi'), 'Hind', serif;
+  --font-display: var(--nf-display), Georgia, serif;
+  --font-body: var(--nf-body), Georgia, serif;
+  --font-ui: var(--nf-ui), system-ui, -apple-system, sans-serif;
+  --font-hand: var(--nf-hand), cursive;
+  --font-devanagari: var(--nf-devanagari), 'Noto Serif Devanagari', serif;
 
   /* Legacy font aliases */
   --font-heading: var(--font-display);
@@ -3341,147 +3342,6 @@ p.has-dropcap::first-letter {
     max-width: calc(var(--content-width) - 80px);
     margin: 0 auto;
   }
-}
-
-/* ============================================
-   LYRICS READER — Lyrics | Translation
-   desktop: two panels side by side
-   phone: one panel at a time, sticky switch
-   ============================================ */
-
-.lyrics-reader {
-  margin-bottom: 64px;
-}
-
-.lyrics-tabbar {
-  display: none;
-}
-
-.lyrics-panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-}
-
-.lyrics-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  padding-bottom: 12px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--ink-rule);
-}
-
-.lyrics-panel-title {
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.lyrics-lang-switch {
-  display: flex;
-  gap: 6px;
-}
-
-.lyrics-lang-pill {
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  padding: 7px 14px;
-  border: 1px solid var(--ink-rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-soft);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.lyrics-lang-pill:hover {
-  border-color: var(--ink-faint);
-}
-
-.lyrics-lang-pill.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper-warm);
-}
-
-.lyrics-lang-pill.is-static {
-  cursor: default;
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.lyrics-body {
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 2;
-  white-space: pre-line;
-  text-align: left;
-  color: var(--ink-soft);
-}
-
-.lyrics-body--devanagari {
-  font-family: var(--font-devanagari);
-  font-size: 18px;
-  color: var(--ink);
-}
-
-@media (max-width: 900px) {
-  .lyrics-tabbar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    padding: 10px 0;
-    margin-bottom: 8px;
-    background-color: var(--paper);
-  }
-
-  .lyrics-tab {
-    font-family: var(--font-ui);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 12px 0;
-    border: 1px solid var(--ink-rule);
-    background: transparent;
-    color: var(--ink-soft);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .lyrics-tab:first-child { border-right: none; }
-
-  .lyrics-tab.is-active {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper-warm);
-  }
-
-  .lyrics-panels {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .lyrics-panel { display: none; }
-  .lyrics-panel.is-active { display: block; }
-
-  /* The tab already names the panel — keep just the language pills */
-  .lyrics-panel-title { display: none; }
-  .lyrics-panel-head { justify-content: flex-start; margin-bottom: 18px; }
-
-  .lyrics-body { font-size: 16px; line-height: 1.95; }
-  .lyrics-body--devanagari { font-size: 18px; }
 }
 
 /* Small text pieces that replaced Devanagari subtitles */

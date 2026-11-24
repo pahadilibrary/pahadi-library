@@ -1,37 +1,49 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Cormorant_Garamond, Source_Serif_4, Inter, Tiro_Devanagari_Hindi } from 'next/font/google';
+import { Instrument_Serif, Newsreader, Bricolage_Grotesque, Caveat, Tiro_Devanagari_Hindi } from 'next/font/google';
 import './globals.css';
+import './himalaya.css';
 import LayoutShell from '@/components/LayoutShell';
 
-const cormorant = Cormorant_Garamond({
+// Display — big headlines, song titles
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400'],
   style: ['normal', 'italic'],
-  variable: '--font-display',
+  variable: '--nf-display',
   display: 'swap',
 });
 
-const sourceSerif = Source_Serif_4({
+// Reading — prose, English translations, Roman lyrics
+const newsreader = Newsreader({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-body',
+  axes: ['opsz'],
+  variable: '--nf-body',
   display: 'swap',
 });
 
-const inter = Inter({
+// Interface — labels, navigation, buttons
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-ui',
+  axes: ['opsz'],
+  variable: '--nf-ui',
   display: 'swap',
 });
 
+// Handwriting — field notes and glossary margin notes
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--nf-hand',
+  display: 'swap',
+});
+
+// Devanagari — lyrics and Hindi translations only
 const tiroDevanagari = Tiro_Devanagari_Hindi({
   subsets: ['devanagari', 'latin'],
   weight: ['400'],
   style: ['normal', 'italic'],
-  variable: '--font-devanagari',
+  variable: '--nf-devanagari',
   display: 'swap',
 });
 
@@ -136,7 +148,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${sourceSerif.variable} ${inter.variable} ${tiroDevanagari.variable}`}>
+    <html lang="en" className={`${instrumentSerif.variable} ${newsreader.variable} ${bricolage.variable} ${caveat.variable} ${tiroDevanagari.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />

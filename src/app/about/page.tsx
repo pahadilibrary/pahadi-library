@@ -27,71 +27,68 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* Banner */}
-      <section className="inset-banner">
-        <img
-          src="/images/IMG_20250606_161445494.jpg"
-          alt="Himalayan deodar forest"
-          style={{ objectPosition: 'center 50%' }}
-        />
-        <div className="banner-content">
-          <p className="tagline">Our story</p>
-          <h1>About Himalaya Folk</h1>
+      {/* Morning over the deodars */}
+      <section className="hf-hero">
+        <div className="hf-hero-photo" style={{ height: 'clamp(320px, 52vh, 480px)' }}>
+          <img src="/images/IMG_20250606_161445494.jpg" alt="Deodar forest opening onto a misty valley" style={{ objectPosition: 'center 45%' }} />
+          <div className="hf-mist" aria-hidden="true" />
+          <p className="hf-hero-note">our story</p>
+        </div>
+        <div className="hf-hero-copy">
+          <h1 className="hf-h1">About Himalaya Folk</h1>
         </div>
       </section>
 
-      {/* Founder Story */}
       <ScrollReveal>
-        <div className="about-body">
-          <div className="about-story">
-            <span className="article-number">A note from the founder</span>
-            <h2>Why I built this</h2>
-            <p>
-              I was born in Garhwal, and I have watched the youth grow distant from the culture they came from — including myself. I am not someone who can single-handedly revive what is fading, but I can offer this generation a glimpse of Garhwali, Kumaoni, and Himalayan culture through a native eye.
-            </p>
-            <p>
-              I have seen people struggle to understand the lyrics of the songs they grew up hearing. I struggle with them too. That is where this archive begins — with translation and context. But it will not stop there. My curiosity stretches across the broader Himalayas, which is why it is called Himalaya Folk, not just Garhwal Folk.
-            </p>
-            <p>
-              I want to show people the richness of our folk songs, the folklore and stories we can carry with us. And I want to share my own experience of the Garhwal Himalayas — my motherland — with anyone willing to listen.
-            </p>
+        <section className="hf-about-page">
+          <div className="hf-wrap">
+            <div className="hf-prose">
+              <span className="hf-label">A note from the founder</span>
+              <h2 style={{ marginTop: 12 }}>Why I built this</h2>
+              <p>
+                I was born in Garhwal, and I have watched the youth grow distant from the culture they came from — including myself. I am not someone who can single-handedly revive what is fading, but I can offer this generation a glimpse of Garhwali, Kumaoni, and Himalayan culture through a native eye.
+              </p>
+              <p>
+                I have seen people struggle to understand the lyrics of the songs they grew up hearing. I struggle with them too. That is where this archive begins — with translation and context. But it will not stop there. My curiosity stretches across the broader Himalayas, which is why it is called Himalaya Folk, not just Garhwal Folk.
+              </p>
+              <p>
+                I want to show people the richness of our folk songs, the folklore and stories we can carry with us. And I want to share my own experience of the Garhwal Himalayas — my motherland — with anyone willing to listen.
+              </p>
 
-            <blockquote className="pull-quote" style={{ margin: '48px 0' }}>
-              These songs are not entertainment. They are how a place remembers itself.
-              <cite>— from the field</cite>
-            </blockquote>
+              <p className="hf-pull">These songs are not entertainment. They are how a place remembers itself.</p>
 
-            <p style={{ marginTop: '32px' }}>
-              This is a slow project. New songs land each week, with their lyrics in Devanagari, translations in English and Hindi, and the stories that hold them in place.
-            </p>
+              <p>
+                This is a slow project. New songs land each week — first from Garhwal, then from Kumaon, Himachal and Kashmir — with their lyrics in their own language, translations in English and Hindi, and the stories that hold them in place.
+              </p>
+              <p className="hf-sign hf-hand" style={{ fontSize: 30, color: 'var(--slate-blue)', marginTop: 8 }}>— Anshul, Tehri Garhwal</p>
+            </div>
           </div>
-
-          {/* Ornament */}
-          <div className="ornament" style={{ margin: '72px auto 56px' }}><span>❦</span></div>
-
-          {/* Coming Soon */}
-          <ScrollReveal>
-            <div style={{ maxWidth: 'var(--reading-width)', margin: '0 auto', textAlign: 'center' }}>
-              <span className="article-number" style={{ justifyContent: 'center' }}>Coming next</span>
-              <h3 style={{ marginTop: '8px', marginBottom: '14px', fontFamily: 'var(--font-display)', fontSize: '28px', fontStyle: 'italic', fontWeight: 400, letterSpacing: '-0.015em', color: 'var(--ink)' }}>Field notes</h3>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', maxWidth: '500px', margin: '0 auto', color: 'var(--ink-soft)', lineHeight: 1.7 }}>
-                Stories from the field, interviews with village elders, and the small journeys behind each song. Soon.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          {/* Advisors placeholder */}
-          <ScrollReveal>
-            <div style={{ maxWidth: 'var(--reading-width)', margin: '64px auto 0', textAlign: 'center' }}>
-              <span className="article-number" style={{ justifyContent: 'center' }}>In conversation with</span>
-              <h3 style={{ marginTop: '8px', marginBottom: '14px', fontFamily: 'var(--font-display)', fontSize: '28px', fontStyle: 'italic', fontWeight: 400, letterSpacing: '-0.015em', color: 'var(--ink)' }}>Advisors & cultural elders</h3>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', maxWidth: '500px', margin: '0 auto', color: 'var(--ink-soft)', lineHeight: 1.7 }}>
-                We are building relationships with cultural elders and academic institutions across Uttarakhand. More details coming soon.
-              </p>
-            </div>
-          </ScrollReveal>
-        </div>
+        </section>
       </ScrollReveal>
+
+      <section className="hf-stone" style={{ marginTop: 60 }}>
+        <div className="hf-wrap">
+          <span className="hf-label">Coming next</span>
+          <h2 className="hf-h2" style={{ marginTop: 10 }}>Still being gathered</h2>
+          <div className="hf-soon-grid">
+            <Link href="/folk-songs" className="hf-soon-card">
+              <span className="hf-hand">soon</span>
+              <h3>Folk Songs</h3>
+              <p>The older songs — Bajuband, Thadya, and the ones that came before the cassette.</p>
+            </Link>
+            <Link href="/field-notes" className="hf-soon-card">
+              <span className="hf-hand">soon</span>
+              <h3>Field Notes</h3>
+              <p>Stories from the field, conversations with village elders, and the journeys behind each song.</p>
+            </Link>
+            <div className="hf-soon-card">
+              <span className="hf-hand">in conversation</span>
+              <h3>Advisors &amp; elders</h3>
+              <p>We are building relationships with cultural elders and institutions across the Western Himalaya.</p>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
