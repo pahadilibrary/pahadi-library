@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 const siteUrl = 'https://himalayafolk.com';
 
 export const metadata: Metadata = {
-  title: 'Folk Songs — Bajuband, Thadya & Oral Traditions of the Himalayas',
+  title: 'Folk Songs — Coming Soon',
   description:
     'Explore the living oral traditions of the Himalayas — Bajuband devotional songs, Thadya festival songs, and more. Original Garhwali lyrics with English & Hindi translations.',
   alternates: { canonical: `${siteUrl}/folk-songs` },

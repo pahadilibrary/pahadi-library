@@ -14,6 +14,7 @@ interface SongForm {
   title_devanagari: string;
   slug: string;
   artist: string;
+  language: string;
   region: string;
   district: string;
   occasion: string;
@@ -36,6 +37,7 @@ const emptyForm: SongForm = {
   title_devanagari: '',
   slug: '',
   artist: '',
+  language: '',
   region: '',
   district: '',
   occasion: '',
@@ -75,6 +77,7 @@ export default function AdminSongForm() {
               title_devanagari: song.title_devanagari || '',
               slug: song.slug || '',
               artist: song.artist || '',
+              language: song.language || '',
               region: song.region || '',
               district: song.district || '',
               occasion: song.occasion || '',
@@ -226,6 +229,29 @@ export default function AdminSongForm() {
             <div className="admin-form-field">
               <label>Artist / Singer</label>
               <input type="text" value={form.artist} onChange={e => update('artist', e.target.value)} placeholder="e.g. Narendra Singh Negi" />
+            </div>
+            <div className="admin-form-field">
+              <label>Language of the song</label>
+              <input
+                type="text"
+                list="song-languages"
+                value={form.language}
+                onChange={e => update('language', e.target.value)}
+                placeholder="e.g. Garhwali — leave blank to guess from region"
+              />
+              <datalist id="song-languages">
+                <option value="Garhwali" />
+                <option value="Kumaoni" />
+                <option value="Jaunsari" />
+                <option value="Rawalti" />
+                <option value="Himachali" />
+                <option value="Kinnauri" />
+                <option value="Nepali" />
+                <option value="Dogri" />
+                <option value="Ladakhi" />
+                <option value="Sherpa" />
+                <option value="Tibetan" />
+              </datalist>
             </div>
             <div className="admin-form-field">
               <label>URL Slug</label>

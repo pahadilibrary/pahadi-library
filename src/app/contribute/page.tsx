@@ -178,7 +178,7 @@ export default function ContributePage() {
                   <label>Lyrics in Pahadi *</label>
                   <textarea 
                     rows={6} 
-                    placeholder="पहाड़ी भाषा में गीत के बोल लिखें..." 
+                    placeholder="Write the lyrics in the original language…" 
                     value={form.lyrics_pahadi} 
                     onChange={e => update('lyrics_pahadi', e.target.value)} 
                   />
@@ -188,7 +188,7 @@ export default function ContributePage() {
                   <label>Lyrics in Hindi (optional)</label>
                   <textarea 
                     rows={4} 
-                    placeholder="हिंदी अनुवाद या हिंदी में बोल लिखें..." 
+                    placeholder="Hindi translation, if you have one…" 
                     value={form.lyrics_hindi} 
                     onChange={e => update('lyrics_hindi', e.target.value)} 
                   />

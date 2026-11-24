@@ -1658,17 +1658,6 @@ p.has-dropcap::first-letter {
   color: var(--ink-soft);
 }
 
-/* Drop cap on first paragraph of about story */
-.about-story > p:first-of-type::first-letter {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 5em;
-  line-height: 0.85;
-  float: left;
-  margin: 0.08em 0.12em -0.05em 0;
-  color: var(--terracotta);
-}
-
 .about-pullquote {
   border: none;
   margin: 40px 0;
@@ -2352,7 +2341,6 @@ p.has-dropcap::first-letter {
   .about-strip h2 { font-size: 30px; }
   .bottom-cta h2 { font-size: 28px; }
   .about-story h2 { font-size: 30px; }
-  .about-story > p:first-of-type::first-letter { font-size: 4em; }
 
   .desc-section {
     font-size: 18px !important;
@@ -3356,120 +3344,171 @@ p.has-dropcap::first-letter {
 }
 
 /* ============================================
-   LYRICS — responsive reading
-   desktop: columns · phone: verse-paired
+   LYRICS READER — Lyrics | Translation
+   desktop: two panels side by side
+   phone: one panel at a time, sticky switch
    ============================================ */
 
-.lyrics-mobile {
+.lyrics-reader {
+  margin-bottom: 64px;
+}
+
+.lyrics-tabbar {
   display: none;
 }
 
-@media (max-width: 900px) {
-  .lyrics-desktop {
-    display: none !important;
-  }
-
-  .lyrics-mobile {
-    display: block;
-    margin-bottom: 56px;
-  }
+.lyrics-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
 }
 
-/* Sticky language tabs */
-.lyrics-tabs {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+.lyrics-panel-head {
   display: flex;
-  gap: 8px;
-  padding: 14px 0 12px;
-  margin-bottom: 20px;
-  background: var(--paper);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--ink-rule);
 }
 
-.lyrics-tab {
+.lyrics-panel-title {
   font-family: var(--font-ui);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  padding: 9px 16px;
+  color: var(--ink);
+}
+
+.lyrics-lang-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.lyrics-lang-pill {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 7px 14px;
   border: 1px solid var(--ink-rule);
   border-radius: 999px;
   background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.lyrics-tab.active {
-  background: var(--buransh);
-  border-color: var(--buransh);
+.lyrics-lang-pill:hover {
+  border-color: var(--ink-faint);
+}
+
+.lyrics-lang-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper-warm);
 }
 
-/* Verse pairs — original + translation together */
-.lyric-pair {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--ink-rule);
+.lyrics-lang-pill.is-static {
+  cursor: default;
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
-.lyric-pair:last-child {
-  border-bottom: none;
-}
-
-.lyric-pair-original {
-  text-align: left;
-  font-family: var(--font-devanagari);
-  font-size: 18px;
-  line-height: 1.95;
-  color: var(--ink);
-  white-space: pre-line;
-  margin-bottom: 14px;
-}
-
-.lyric-pair-translation {
-  text-align: left;
+.lyrics-body {
   font-family: var(--font-body);
-  font-style: italic;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--ink-soft);
-  white-space: pre-line;
-  padding-left: 14px;
-  border-left: 2px solid var(--buransh-soft);
-}
-
-/* Sequential fallback when verse counts differ */
-.lyrics-seq-block {
-  margin-bottom: 40px;
-}
-
-.lyrics-seq-block h3 {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--buransh);
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink-rule);
-}
-
-.lyrics-seq-block .lyrics-text {
-  font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 2;
   white-space: pre-line;
-  color: var(--ink-soft);
   text-align: left;
+  color: var(--ink-soft);
 }
 
-.lyrics-seq-block .lyrics-text-original {
+.lyrics-body--devanagari {
   font-family: var(--font-devanagari);
   font-size: 18px;
   color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .lyrics-tabbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 10px 0;
+    margin-bottom: 8px;
+    background-color: var(--paper);
+  }
+
+  .lyrics-tab {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 0;
+    border: 1px solid var(--ink-rule);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lyrics-tab:first-child { border-right: none; }
+
+  .lyrics-tab.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper-warm);
+  }
+
+  .lyrics-panels {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .lyrics-panel { display: none; }
+  .lyrics-panel.is-active { display: block; }
+
+  /* The tab already names the panel — keep just the language pills */
+  .lyrics-panel-title { display: none; }
+  .lyrics-panel-head { justify-content: flex-start; margin-bottom: 18px; }
+
+  .lyrics-body { font-size: 16px; line-height: 1.95; }
+  .lyrics-body--devanagari { font-size: 18px; }
+}
+
+/* Small text pieces that replaced Devanagari subtitles */
+.card-artist {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.song-banner-artist {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* "Soon" tag beside nav items that aren't open yet */
+.nav-soon {
+  font-family: var(--font-ui);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-left: 5px;
+  vertical-align: super;
 }

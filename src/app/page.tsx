@@ -60,7 +60,7 @@ export default async function HomePage() {
                     <span className="article-number">01</span>
                     <p className="card-meta">{featured[0].region}</p>
                     <h3>{featured[0].title}</h3>
-                    <p className="devanagari">{featured[0].title_devanagari}</p>
+                    {featured[0].artist ? <p className="card-artist">{featured[0].artist}</p> : null}
                     {featured[0].excerpt && <p className="card-excerpt">{featured[0].excerpt}</p>}
                     <span className="card-read-link">Read the song →</span>
                   </div>
@@ -73,7 +73,7 @@ export default async function HomePage() {
                     <div className="song-card-content">
                       <span className="article-number">02</span>
                       <h4>{featured[1].title}</h4>
-                      <p className="devanagari">{featured[1].title_devanagari}</p>
+                      {featured[1].artist ? <p className="card-artist">{featured[1].artist}</p> : null}
                       <p className="card-meta">{featured[1].region}</p>
                       <span className="card-read-link">Read →</span>
                     </div>
@@ -90,7 +90,7 @@ export default async function HomePage() {
                     <div className="song-card-content">
                       <span className="article-number">{String(i + 1).padStart(2, '0')}</span>
                       <h4>{song.title}</h4>
-                      <p className="devanagari">{song.title_devanagari}</p>
+                      {song.artist ? <p className="card-artist">{song.artist}</p> : null}
                       <p className="card-meta">{song.region}</p>
                       <span className="card-read-link">Read →</span>
                     </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
                   <div className="song-card-content">
                     <span className="article-number">{String(i + 1).padStart(2, '0')}</span>
                     <h4>{song.title}</h4>
-                    <p className="devanagari">{song.title_devanagari}</p>
+                    {song.artist ? <p className="card-artist">{song.artist}</p> : null}
                     <p className="card-meta">{song.region}</p>
                     <span className="card-read-link">Read →</span>
                   </div>

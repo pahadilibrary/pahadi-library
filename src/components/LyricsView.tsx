@@ -2,108 +2,93 @@
 
 import { useState } from 'react';
 
+type TranslationKey = 'english' | 'hindi';
+
 interface Props {
   original?: string | null;
   english?: string | null;
   hindi?: string | null;
+  /** Language of the original lyrics — set per song in admin (e.g. Garhwali, Kumaoni) */
   originalLabel: string;
 }
 
-/** Split lyrics into stanzas on blank lines */
-function splitStanzas(text: string): string[] {
-  return text
-    .trim()
-    .split(/\n\s*\n/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
+/**
+ * Two panels: Lyrics (original language) and Translation (English / Hindi switch).
+ * Desktop shows them side by side; phones show one at a time with a sticky Lyrics | Translation switch.
+ */
 export default function LyricsView({ original, english, hindi, originalLabel }: Props) {
   const translations = [
-    english ? { key: 'english', label: 'English', text: english } : null,
-    hindi ? { key: 'hindi', label: 'हिन्दी', text: hindi } : null,
-  ].filter(Boolean) as { key: string; label: string; text: string }[];
+    english?.trim() ? { key: 'english' as const, label: 'English', text: english } : null,
+    hindi?.trim() ? { key: 'hindi' as const, label: 'Hindi', text: hindi } : null,
+  ].filter((t): t is { key: TranslationKey; label: string; text: string } => t !== null);
 
-  const [activeKey, setActiveKey] = useState(translations[0]?.key ?? '');
-  const active = translations.find((t) => t.key === activeKey) ?? translations[0];
+  const hasOriginal = Boolean(original?.trim());
+  const [tab, setTab] = useState<'lyrics' | 'translation'>(hasOriginal ? 'lyrics' : 'translation');
+  const [lang, setLang] = useState<TranslationKey | undefined>(translations[0]?.key);
+  const active = translations.find((t) => t.key === lang) ?? translations[0];
 
-  const originalStanzas = original ? splitStanzas(original) : [];
-  const translationStanzas = active ? splitStanzas(active.text) : [];
-  // Pair stanza-by-stanza only when the verse counts line up — otherwise pairing would mislead
-  const aligned =
-    originalStanzas.length > 0 &&
-    translationStanzas.length === originalStanzas.length;
+  if (!hasOriginal && !active) return null;
+
+  const showTabs = hasOriginal && Boolean(active);
 
   return (
-    <>
-      {/* Desktop — side-by-side columns */}
-      <div className="lyrics-columns lyrics-desktop">
-        {original && (
-          <div className="lyrics-column">
-            <h3>{originalLabel}</h3>
-            <div className="lyrics-text">{original}</div>
-          </div>
-        )}
-        {english && (
-          <div className="lyrics-column">
-            <h3>English</h3>
-            <div className="lyrics-text">{english}</div>
-          </div>
-        )}
-        {hindi && (
-          <div className="lyrics-column">
-            <h3>Hindi</h3>
-            <div className="lyrics-text">{hindi}</div>
-          </div>
-        )}
-      </div>
+    <section className="lyrics-reader" aria-label="Lyrics and translation">
+      {showTabs && (
+        <div className="lyrics-tabbar" role="group" aria-label="Show lyrics or translation">
+          <button
+            type="button"
+            className={`lyrics-tab${tab === 'lyrics' ? ' is-active' : ''}`}
+            aria-pressed={tab === 'lyrics'}
+            onClick={() => setTab('lyrics')}
+          >
+            Lyrics
+          </button>
+          <button
+            type="button"
+            className={`lyrics-tab${tab === 'translation' ? ' is-active' : ''}`}
+            aria-pressed={tab === 'translation'}
+            onClick={() => setTab('translation')}
+          >
+            Translation
+          </button>
+        </div>
+      )}
 
-      {/* Mobile — verse-paired reading */}
-      <div className="lyrics-mobile">
-        {translations.length > 0 && original && (
-          <div className="lyrics-tabs" role="tablist" aria-label="Translation language">
-            {translations.map((t) => (
-              <button
-                key={t.key}
-                role="tab"
-                aria-selected={active?.key === t.key}
-                className={`lyrics-tab${active?.key === t.key ? ' active' : ''}`}
-                onClick={() => setActiveKey(t.key)}
-              >
-                {originalLabel} + {t.label}
-              </button>
-            ))}
+      <div className="lyrics-panels">
+        {hasOriginal && (
+          <div className={`lyrics-panel${tab === 'lyrics' || !showTabs ? ' is-active' : ''}`}>
+            <div className="lyrics-panel-head">
+              <span className="lyrics-panel-title">Lyrics</span>
+              <span className="lyrics-lang-pill is-static">{originalLabel}</span>
+            </div>
+            <div className="lyrics-body lyrics-body--devanagari">{original}</div>
           </div>
         )}
 
-        {original && active && aligned ? (
-          /* Verse-by-verse: original stanza, translation right below it */
-          <div className="lyrics-pairs">
-            {originalStanzas.map((stanza, i) => (
-              <div key={i} className="lyric-pair">
-                <div className="lyric-pair-original">{stanza}</div>
-                <div className="lyric-pair-translation">{translationStanzas[i]}</div>
+        {active && (
+          <div className={`lyrics-panel${tab === 'translation' || !showTabs ? ' is-active' : ''}`}>
+            <div className="lyrics-panel-head">
+              <span className="lyrics-panel-title">Translation</span>
+              <div className="lyrics-lang-switch" role="group" aria-label="Translation language">
+                {translations.map((t) => (
+                  <button
+                    key={t.key}
+                    type="button"
+                    className={`lyrics-lang-pill${active.key === t.key ? ' is-active' : ''}`}
+                    aria-pressed={active.key === t.key}
+                    onClick={() => setLang(t.key)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
-            ))}
-          </div>
-        ) : (
-          /* Fallback — verse counts differ, show full texts in sequence */
-          <div className="lyrics-sequential">
-            {original && (
-              <div className="lyrics-seq-block">
-                <h3>{originalLabel}</h3>
-                <div className="lyrics-text lyrics-text-original">{original}</div>
-              </div>
-            )}
-            {active && (
-              <div className="lyrics-seq-block">
-                <h3>{active.label}</h3>
-                <div className="lyrics-text">{active.text}</div>
-              </div>
-            )}
+            </div>
+            <div className={`lyrics-body${active.key === 'hindi' ? ' lyrics-body--devanagari' : ''}`}>
+              {active.text}
+            </div>
           </div>
         )}
       </div>
-    </>
+    </section>
   );
 }

@@ -4,6 +4,7 @@ export interface Song {
   title: string;
   title_devanagari: string;
   artist: string;
+  language?: string;
   region: string;
   district: string;
   occasion: string;

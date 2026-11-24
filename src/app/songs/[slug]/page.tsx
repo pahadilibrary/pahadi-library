@@ -9,7 +9,8 @@ export const dynamic = 'force-dynamic';
 
 const siteUrl = 'https://himalayafolk.com';
 
-function getOriginalLang(region: string) {
+function getOriginalLang(region: string, language?: string) {
+  if (language && language.trim()) return language.trim();
   const r = (region || '').toLowerCase();
   if (r.includes('garhwal')) return 'Garhwali';
   if (r.includes('kumaon')) return 'Kumaoni';
@@ -26,9 +27,10 @@ export async function generateMetadata({
   const song = await getSongBySlug(slug);
   if (!song) return {};
 
-  const originalLang = getOriginalLang(song.region);
+  const originalLang = getOriginalLang(song.region, song.language);
   const title = `${song.title} lyrics in ${originalLang}, English & Hindi`;
-  const description = `${song.title} (${song.title_devanagari}) is a ${song.occasion.toLowerCase()} ${originalLang} folk song from ${song.region}, ${song.district}. Read the original ${originalLang} lyrics in Devanagari, English & Hindi translations, cultural context, and a glossary of untranslatable Himalayan words.`;
+  const place = [song.region, song.district].filter(Boolean).join(', ');
+  const description = `${song.title}${song.artist ? ` by ${song.artist}` : ''} is a ${(song.occasion || '').toLowerCase()} ${originalLang} song${place ? ` from ${place}` : ''}. Read the original ${originalLang} lyrics with English & Hindi translations, cultural context, and a glossary of untranslatable Himalayan words.`.replace(/\s+/g, ' ');
   const url = `${siteUrl}/songs/${slug}`;
 
   return {
@@ -77,8 +79,8 @@ export default async function SongDetailPage({
   const song = await getSongBySlug(slug);
   if (!song) notFound();
 
-  // Determine original language based on region (shared helper above)
-  const originalLang = getOriginalLang(song.region);
+  // Language the admin set for this song, or a guess from the region
+  const originalLang = getOriginalLang(song.region, song.language);
 
   // Get related songs (same occasion, excluding current)
   const allSongs = await getAllSongsFromDB();
@@ -142,7 +144,7 @@ export default async function SongDetailPage({
         <div className="song-detail-banner-content">
           <span className="occasion-label">{song.occasion}</span>
           <h1>{song.title}</h1>
-          <p className="devanagari-title">{song.title_devanagari}</p>
+          {song.artist ? <p className="song-banner-artist">{song.artist}</p> : null}
         </div>
       </section>
 
@@ -185,8 +187,7 @@ export default async function SongDetailPage({
             <div className="glossary-grid">
               {song.glossary.map((entry, i) => (
                 <div key={i} className="glossary-card">
-                  <div className="glossary-word">{entry.word}</div>
-                  <div className="glossary-transliteration">{entry.transliteration}</div>
+                  <div className="glossary-transliteration">{entry.transliteration || entry.word}</div>
                   <div className="glossary-meaning">{entry.meaning}</div>
                 </div>
               ))}
@@ -215,7 +216,7 @@ export default async function SongDetailPage({
                     {r.image ? <img src={r.image} alt={r.title} /> : null}
                     <div className="song-card-content">
                       <h4>{r.title}</h4>
-                      <p className="devanagari">{r.title_devanagari}</p>
+                      {r.artist ? <p className="card-artist">{r.artist}</p> : null}
                     </div>
                   </div>
                 </Link>

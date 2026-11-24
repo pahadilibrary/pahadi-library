@@ -18,12 +18,14 @@ export default function SongDetailClient({
     <div className={styles.container}>
       <div className={styles.headerSection}>
         <h1 className={styles.songTitle}>{songTitle}</h1>
-        <div className={styles.audioPlayer}>
-          <audio controls className={styles.audioControls}>
-            <source src={audioUrl} type="audio/mpeg" />
-            Your browser does not support the audio element.
-          </audio>
-        </div>
+        {audioUrl ? (
+          <div className={styles.audioPlayer}>
+            <audio controls className={styles.audioControls}>
+              <source src={audioUrl} type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        ) : null}
       </div>
 
       <div className={styles.contextSection}>

@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-const links = [
+const links: { href: string; label: string; soon?: boolean }[] = [
   { href: '/', label: 'Home' },
   { href: '/songs', label: 'Songs' },
-  { href: '/folk-songs', label: 'Folk Songs' },
-  { href: '/field-notes', label: 'Field Notes' },
+  { href: '/folk-songs', label: 'Folk Songs', soon: true },
+  { href: '/field-notes', label: 'Field Notes', soon: true },
   { href: '/about', label: 'About' },
   { href: '/contribute', label: 'Contribute' },
 ];
@@ -60,6 +60,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen(false)}
               >
                 {link.label}
+                {link.soon ? <span className="nav-soon">Soon</span> : null}
               </Link>
             ))}
           </div>

@@ -7,6 +7,7 @@ interface SongMeta {
   slug: string;
   title: string;
   titleDevanagari: string;
+  artist?: string;
   region: string;
   occasion: string;
   image: string;
@@ -30,7 +31,8 @@ export default function SongsPage() {
       const q = search.toLowerCase();
       return (
         s.title.toLowerCase().includes(q) ||
-        s.titleDevanagari.includes(search) ||
+        (s.titleDevanagari || '').includes(search) ||
+        (s.artist || '').toLowerCase().includes(q) ||
         s.region.toLowerCase().includes(q)
       );
     }
@@ -47,8 +49,8 @@ export default function SongsPage() {
           style={{ objectPosition: 'center 40%' }}
         />
         <div className="songs-page-banner-content">
-          <h1>पहाड़ी गीत</h1>
-          <p>Songs of the Himalayas</p>
+          <h1>Songs</h1>
+          <p>Lyrics, translations and the stories behind them</p>
         </div>
       </section>
 
@@ -57,7 +59,7 @@ export default function SongsPage() {
         <input
           type="text"
           className="search-input"
-          placeholder="Search songs by name or region..."
+          placeholder="Search by song, singer or region..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -72,10 +74,10 @@ export default function SongsPage() {
           {filtered.map((song) => (
             <Link key={song.slug} href={`/songs/${song.slug}`}>
               <div className="song-card">
-                <img src={song.image} alt={song.title} />
+                {song.image ? <img src={song.image} alt={song.title} /> : null}
                 <div className="song-card-content">
                   <h4>{song.title}</h4>
-                  <p className="devanagari">{song.titleDevanagari}</p>
+                  {song.artist ? <p className="card-artist">{song.artist}</p> : null}
                   <p className="card-meta">{song.region}</p>
                   <span className="card-read-link">Read →</span>
                 </div>

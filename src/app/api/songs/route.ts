@@ -15,6 +15,8 @@ export async function GET() {
     slug: s.slug,
     title: s.title,
     titleDevanagari: s.title_devanagari,
+    artist: s.artist,
+    language: s.language,
     region: s.region,
     district: s.district,
     occasion: s.occasion,

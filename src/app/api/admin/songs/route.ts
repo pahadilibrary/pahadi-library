@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.json();
+  if (!body.language) delete body.language;
   const supabase = createAdminClient();
 
   // Generate slug from title
@@ -53,6 +54,7 @@ export async function PUT(request: NextRequest) {
 
   const body = await request.json();
   const { id, ...updates } = body;
+  if (!updates.language) delete updates.language;
   const supabase = createAdminClient();
 
   const { data, error } = await supabase
