@@ -136,10 +136,7 @@ const organizationJsonLd = {
   name: 'Himalaya Folk',
   url: siteUrl,
   logo: `${siteUrl}/images/og-default.jpg`,
-  sameAs: [
-    'https://www.instagram.com/himalayafolk',
-    'https://www.youtube.com/@himalayafolk',
-  ],
+  // Add `sameAs: [...]` with the Instagram / YouTube URLs once those accounts are live
 };
 
 export default function RootLayout({

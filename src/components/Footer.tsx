@@ -104,9 +104,10 @@ export default function Footer() {
 
       <div className="hf-night-bottom">
         <span>© {new Date().getFullYear()} Himalaya Folk · Made in Tehri Garhwal</span>
+        {/* Placeholders until the accounts are ready — not links yet */}
         <span className="hf-night-social">
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span>Instagram <span className="hf-soon">Soon</span></span>
+          <span>YouTube <span className="hf-soon">Soon</span></span>
         </span>
       </div>
     </footer>

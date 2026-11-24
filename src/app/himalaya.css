@@ -927,7 +927,8 @@ body {
   color: var(--night-faint);
 }
 
-.hf-night-social { display: flex; gap: 20px; }
+.hf-night-social { display: flex; gap: 20px; color: var(--night-faint); }
+.hf-night-social .hf-soon { color: var(--gold); }
 .hf-night-social a { color: var(--night-text); text-decoration: none; }
 .hf-night-social a:hover { color: var(--gold); }
 
