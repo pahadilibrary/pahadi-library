@@ -510,6 +510,34 @@ body {
   outline-offset: -1px;
 }
 
+.hf-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  outline: 1px solid rgba(30, 34, 38, 0.12);
+  outline-offset: -1px;
+}
+
+/* cover preview page: the current poster, small, for comparison */
+.hf-preview-old {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+.hf-preview-old img {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--wool-rule);
+}
+.hf-preview-old span {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  color: var(--ink-faint);
+}
+
 .hf-card-blank {
   background: var(--fog-deep);
   display: flex;
