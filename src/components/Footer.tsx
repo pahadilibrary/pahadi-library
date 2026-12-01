@@ -69,7 +69,7 @@ export default function Footer() {
             <LogoMark />
             <span>Himalaya Folk</span>
           </Link>
-          <p>Folk songs of the Western Himalaya, from Kashmir to Kumaon — translated with care.</p>
+          <p>Folk songs of the Himalayas, translated with care.</p>
         </div>
 
         <nav aria-label="Footer" className="hf-night-links">
@@ -103,7 +103,7 @@ export default function Footer() {
       </div>
 
       <div className="hf-night-bottom">
-        <span>© {new Date().getFullYear()} Himalaya Folk · Made in Tehri Garhwal</span>
+        <span>© {new Date().getFullYear()} Himalaya Folk</span>
         {/* Placeholders until the accounts are ready — not links yet */}
         <span className="hf-night-social">
           <span>Instagram <span className="hf-soon">Soon</span></span>

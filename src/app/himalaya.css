@@ -407,7 +407,7 @@ body {
 }
 
 /* ==========================================================
-   RANGE MAP — Kashmir to Kumaon
+   RANGE — illustrated Himalayan landscape
    ========================================================== */
 
 .hf-section-head {
@@ -431,97 +431,26 @@ body {
   background-position: center;
 }
 
-.hf-range { position: relative; }
+.hf-range { margin: 0; }
 
 .hf-range-art {
   display: block;
   width: 100%;
-  height: clamp(110px, 14vw, 170px);
+  height: clamp(200px, 26vw, 320px);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -34px rgba(30, 34, 38, 0.55);
 }
-
-.hf-range-far { fill: var(--slate-blue); opacity: 0.16; }
-.hf-range-near { fill: var(--slate-blue); opacity: 0.3; }
-.hf-range-snow { fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
-
-.hf-range-pin line {
-  stroke: var(--deodar);
-  stroke-width: 1.2;
-  stroke-dasharray: 3 4;
-  vector-effect: non-scaling-stroke;
-}
-.hf-range-pin circle {
-  fill: var(--deodar);
-  stroke: var(--fog);
-  stroke-width: 3;
-  vector-effect: non-scaling-stroke;
-}
-.hf-range-pin.is-empty line { stroke: var(--ink-faint); }
-.hf-range-pin.is-empty circle { fill: var(--fog); stroke: var(--ink-faint); stroke-width: 1.5; }
-.hf-range-pin.is-active circle { fill: var(--buransh); }
-.hf-range-pin.is-active line { stroke: var(--buransh); }
-
-.hf-range-regions {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--rule);
-}
-
-.hf-range-region {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  padding: 20px 10px 22px;
-  background: transparent;
-  border: none;
-  border-radius: 0 0 14px 14px;
-  color: var(--ink);
-  text-decoration: none;
-  cursor: pointer;
-  font: inherit;
-  transition: background 0.2s ease;
-}
-.hf-range-region:hover { background: rgba(46, 74, 59, 0.06); color: var(--ink); }
-.hf-range-region.is-active { background: rgba(161, 42, 47, 0.07); }
-
-.hf-range-name {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2.6vw, 34px);
-  line-height: 1;
-}
-
-.hf-range-langs {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-.hf-range-count {
-  margin-top: 4px;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--deodar);
-}
-.hf-range-count.is-empty { color: var(--ink-faint); }
-.hf-range-region.is-active .hf-range-count { color: var(--buransh); }
 
 .hf-range-note {
-  margin: 14px 0 0;
+  margin: 14px 4px 0;
   text-align: right;
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 21px;
   color: var(--ink-faint);
 }
 
 @media (max-width: 720px) {
-  .hf-range-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hf-range-region { border-radius: 12px; }
+  .hf-range-art { border-radius: 12px; }
   .hf-range-note { text-align: center; }
 }
 
@@ -1435,6 +1364,15 @@ body {
   line-height: 1.75;
   color: var(--ink-soft);
 }
+
+.hf-prose a,
+.hf-empty a {
+  color: var(--deodar);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hf-prose a:hover,
+.hf-empty a:hover { color: var(--deodar-deep); }
 
 .hf-prose .hf-sign {
   font-family: var(--font-hand);

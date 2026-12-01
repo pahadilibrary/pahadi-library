@@ -2,25 +2,25 @@ import type { Metadata } from 'next';
 
 const siteUrl = 'https://himalayafolk.com';
 
+const description =
+  'The older folk songs of the Himalayas — sung in courtyards, at fairs and around the hearth, passed down without ever being recorded. Coming soon.';
+
 export const metadata: Metadata = {
   title: 'Folk Songs — Coming Soon',
-  description:
-    'Explore the living oral traditions of the Himalayas — Bajuband devotional songs, Thadya festival songs, and more. Original Garhwali lyrics with English & Hindi translations.',
+  description,
   alternates: { canonical: `${siteUrl}/folk-songs` },
   openGraph: {
-    title: 'Folk Songs — Bajuband & Thadya of the Garhwal Himalayas',
-    description:
-      'Bajuband devotional songs and Thadya festival songs — Garhwali oral traditions with trilingual lyrics and cultural context.',
+    title: 'Folk Songs — Coming Soon',
+    description,
     url: `${siteUrl}/folk-songs`,
     type: 'website',
     siteName: 'Himalaya Folk',
-    images: [{ url: `${siteUrl}/images/og-default.jpg`, width: 1200, height: 630, alt: 'Himalaya Folk — Garhwali folk songs' }],
+    images: [{ url: `${siteUrl}/images/og-default.jpg`, width: 1200, height: 630, alt: 'Himalaya Folk' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Folk Songs — Bajuband & Thadya of the Garhwal Himalayas',
-    description:
-      'Bajuband and Thadya Garhwali folk songs with original lyrics, English & Hindi translations.',
+    title: 'Folk Songs — Coming Soon',
+    description,
     images: [`${siteUrl}/images/og-default.jpg`],
   },
 };

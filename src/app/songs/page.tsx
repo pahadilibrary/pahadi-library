@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import RangeMap from '@/components/RangeMap';
+import RangeArt from '@/components/RangeArt';
 import SongCard from '@/components/SongCard';
-import { REGIONS, countByRegion, regionOf, type RegionKey } from '@/lib/regions';
 
 interface SongMeta {
   slug: string;
@@ -17,35 +16,19 @@ interface SongMeta {
   image?: string | null;
 }
 
-const REGION_KEYS = REGIONS.map((r) => r.key);
-
 export default function SongsPage() {
   const [songs, setSongs] = useState<SongMeta[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [search, setSearch] = useState('');
-  const [region, setRegion] = useState<RegionKey | null>(null);
 
   useEffect(() => {
-    // A valley picked on the homepage arrives as ?region=…
-    const fromUrl = new URLSearchParams(window.location.search).get('region');
-    if (fromUrl && (REGION_KEYS as string[]).includes(fromUrl)) setRegion(fromUrl as RegionKey);
-
     fetch('/api/songs')
       .then((r) => r.json())
       .then((data) => setSongs(data.songs || []))
       .finally(() => setLoaded(true));
   }, []);
 
-  function pickRegion(key: RegionKey | null) {
-    setRegion(key);
-    const url = key ? `/songs?region=${key}` : '/songs';
-    window.history.replaceState(null, '', url);
-  }
-
-  const counts = useMemo(() => countByRegion(songs), [songs]);
-
   const filtered = songs.filter((s) => {
-    if (region && regionOf(s) !== region) return false;
     if (!search) return true;
     const q = search.toLowerCase();
     return (
@@ -57,8 +40,6 @@ export default function SongsPage() {
     );
   });
 
-  const regionName = region ? REGIONS.find((r) => r.key === region)?.name : null;
-
   return (
     <>
       <section className="hf-page-head">
@@ -66,8 +47,8 @@ export default function SongsPage() {
           <span className="hf-label">The archive</span>
           <h1 className="hf-h1">Songs</h1>
           <p className="hf-lede">
-            Folk songs of the Western Himalaya, with the lyrics in their own language and translations in
-            English and Hindi.
+            Folk songs of the Himalayas, with the lyrics in their own language and translations in English
+            and Hindi.
           </p>
           <label className="hf-search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -87,7 +68,7 @@ export default function SongsPage() {
 
       <section className="hf-valleys" style={{ paddingTop: 10, paddingBottom: 70 }}>
         <div className="hf-wrap">
-          <RangeMap counts={counts} selected={region} onSelect={pickRegion} />
+          <RangeArt />
         </div>
       </section>
 
@@ -97,11 +78,10 @@ export default function SongsPage() {
           <div className="hf-filter-row">
             <p>
               {loaded ? `${filtered.length} song${filtered.length === 1 ? '' : 's'}` : 'Loading songs…'}
-              {regionName ? ` from ${regionName}` : ''}
               {search ? ` matching “${search}”` : ''}
             </p>
-            {(region || search) && (
-              <button type="button" className="hf-clear" onClick={() => { pickRegion(null); setSearch(''); }}>
+            {search && (
+              <button type="button" className="hf-clear" onClick={() => setSearch('')}>
                 Show all songs
               </button>
             )}
@@ -115,14 +95,8 @@ export default function SongsPage() {
 
           {loaded && filtered.length === 0 && (
             <div className="hf-empty">
-              {region && !search ? (
-                <>
-                  <span className="hf-hand">no songs from {regionName} yet</span>
-                  Know one from your village? <Link href="/contribute">Share it with us</Link>.
-                </>
-              ) : (
-                <>No songs match your search.</>
-              )}
+              No songs match your search. Know one that isn&apos;t here?{' '}
+              <Link href="/contribute">Share it with us</Link>.
             </div>
           )}
         </div>

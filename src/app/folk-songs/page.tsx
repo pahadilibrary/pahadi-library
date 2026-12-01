@@ -5,9 +5,8 @@ export default function FolkSongsPage() {
         <span className="section-label">Coming Soon</span>
         <h1>Folk Songs</h1>
         <p>
-          The older songs — the ones sung in courtyards, at fairs and around the hearth,
-          passed down without ever being recorded. Bajuband, Thadya, and the traditions
-          that came before the cassette.
+          The older songs — the ones sung in courtyards, at fairs and around the hearth, passed down
+          without ever being recorded. The traditions that came before the cassette.
         </p>
         <p>
           We are collecting and translating them slowly, village by village.

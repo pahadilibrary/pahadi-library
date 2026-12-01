@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Field Notes — Dispatches from the Archive',
-  description: 'Stories from the field, personal dispatches, and essays on Himalayan culture, music, and memory. Coming soon.',
+  title: 'Field Notes — Coming Soon',
+  description: 'Stories from the hills, written by anyone who has one — on Himalayan culture, music and memory. Coming soon.',
 };
 
 export default function FieldNotesPage() {
@@ -12,12 +12,11 @@ export default function FieldNotesPage() {
         <span className="section-label">Coming Soon</span>
         <h1>Field Notes</h1>
         <p>
-          A column of personal dispatches — stories from Tehri Garhwal, conversations
-          with village elders, the songs heard on mountain paths, and the culture
-          quietly disappearing with each passing generation.
+          Stories from the hills — conversations with village elders, songs heard on mountain paths, and
+          the culture quietly changing with each passing generation.
         </p>
         <p>
-          Written by Anshul Nautiyal and contributors from across the Himalayan diaspora.
+          An open space: anyone with a story from the Himalayas will be able to write here.
         </p>
         <div className="coming-soon-divider">&#9650;</div>
         <p className="coming-soon-sub">Check back soon.</p>

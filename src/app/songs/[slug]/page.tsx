@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllSongsFromDB, getSongBySlug } from '@/lib/songs-db';
-import { REGIONS, languageOf, regionOf } from '@/lib/regions';
+import { languageOf, regionOf } from '@/lib/regions';
 import LyricsView from '@/components/LyricsView';
 import SongCard from '@/components/SongCard';
 
@@ -92,7 +92,6 @@ export default async function SongDetailPage({
     ...others.filter((s) => here && regionOf(s) === here),
     ...others.filter((s) => !here || regionOf(s) !== here),
   ].slice(0, 3);
-  const regionName = REGIONS.find((r) => r.key === here)?.name;
 
   const songUrl = `${siteUrl}/songs/${slug}`;
   const facts = [
@@ -257,7 +256,7 @@ export default async function SongDetailPage({
               <div className="hf-section-head">
                 <div>
                   <span className="hf-label">Keep listening</span>
-                  <h2 className="hf-h2">{regionName ? `More from ${regionName}` : 'More songs'}</h2>
+                  <h2 className="hf-h2">More songs</h2>
                 </div>
                 <Link href="/songs" className="hf-link">All songs →</Link>
               </div>
