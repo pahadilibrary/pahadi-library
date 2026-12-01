@@ -989,13 +989,18 @@ body {
   inset: -40px;
   z-index: 0;
 }
-.hf-song-backdrop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(42px) saturate(0.7);
-  transform: scale(1.15);
-  opacity: 0.5;
+/* the square cover, scaled up to fill the whole hero, then blurred into mist */
+.hf-song-backdrop > * {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: max(100%, 1000px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  filter: blur(42px) saturate(0.75);
+  transform: translate(-50%, -50%) scale(1.1);
+  opacity: 0.55;
 }
 .hf-song-backdrop::after {
   content: '';

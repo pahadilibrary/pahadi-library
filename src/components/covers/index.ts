@@ -1,7 +1,20 @@
 import type { ComponentType } from 'react';
 import JidyeriGhasyari from './JidyeriGhasyari';
+import KabhiSilaPakhon from './KabhiSilaPakhon';
+import LayunChoBhaagChaati from './LayunChoBhaagChaati';
+import NayuNayuByoCh from './NayuNayuByoCh';
+import RogPuraanuKate from './RogPuraanuKate';
+import TeriPidaMaDwiAansu from './TeriPidaMaDwiAansu';
 
-/** Hand-drawn covers, by song slug. Songs not listed get the automatic landscape. */
+/**
+ * Hand-drawn covers, by song slug. A song not listed here gets an automatic
+ * landscape drawn from its title (see SongArt) until it has its own cover.
+ */
 export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>> = {
   'Jidyeri-Ghasyari': JidyeriGhasyari,
+  'kabhi-sila-pakhon': KabhiSilaPakhon,
+  '-layu-cho-bhaag-chaati-ki-lyrics': LayunChoBhaagChaati,
+  'nayu-nayu-byo-ch': NayuNayuByoCh,
+  'rog-puraanu-kate': RogPuraanuKate,
+  'teri-pida-ma-dwi-aansu': TeriPidaMaDwiAansu,
 };

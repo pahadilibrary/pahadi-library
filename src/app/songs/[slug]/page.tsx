@@ -5,6 +5,7 @@ import { getAllSongsFromDB, getSongBySlug } from '@/lib/songs-db';
 import { languageOf, regionOf } from '@/lib/regions';
 import LyricsView from '@/components/LyricsView';
 import SongCard from '@/components/SongCard';
+import SongCover from '@/components/SongCover';
 
 export const dynamic = 'force-dynamic';
 
@@ -151,23 +152,13 @@ export default async function SongDetailPage({
 
       {/* The song's own cover, mounted, with itself blurred into mist behind */}
       <section className="hf-song-hero">
-        {song.image ? (
-          <div className="hf-song-backdrop" aria-hidden="true">
-            <img src={song.image} alt="" />
-          </div>
-        ) : null}
+        <div className="hf-song-backdrop" aria-hidden="true">
+          <SongCover slug={song.slug} title={song.title} />
+        </div>
         <div className="hf-wrap">
           <div className="hf-song-cover">
             <div className="hf-card-mat">
-              {song.image ? (
-                <img src={song.image} alt={`Cover for ${song.title}`} />
-              ) : (
-                <div className="hf-card-blank" aria-hidden="true">
-                  <svg viewBox="0 0 120 60" preserveAspectRatio="none">
-                    <path d="M0 50 L22 30 L36 40 L58 14 L78 36 L94 24 L120 44 L120 60 L0 60 Z" />
-                  </svg>
-                </div>
-              )}
+              <SongCover slug={song.slug} title={song.title} className="hf-card-art" />
             </div>
           </div>
           <div className="hf-song-info">
