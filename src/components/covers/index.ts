@@ -4,6 +4,7 @@ import KabhiSilaPakhon from './KabhiSilaPakhon';
 import LayunChoBhaagChaati from './LayunChoBhaagChaati';
 import NayuNayuByoCh from './NayuNayuByoCh';
 import RogPuraanuKate from './RogPuraanuKate';
+import SaeraBasgyal from './SaeraBasgyal';
 import TeriPidaMaDwiAansu from './TeriPidaMaDwiAansu';
 
 /**
@@ -17,4 +18,5 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   'nayu-nayu-byo-ch': NayuNayuByoCh,
   'rog-puraanu-kate': RogPuraanuKate,
   'teri-pida-ma-dwi-aansu': TeriPidaMaDwiAansu,
+  'saera-basgyal': SaeraBasgyal,
 };
