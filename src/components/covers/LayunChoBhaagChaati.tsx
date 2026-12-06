@@ -4,8 +4,9 @@ import { COVER as S, CoverTitle } from './shared';
 /**
  * Cover — Layun cho bhaag chaati.
  * A winter afternoon. An old man sits on the doorstep of the house he built,
- * hands cupped in his lap, his dog lying beside him, the cattle post empty,
- * long shadows across the stone courtyard.
+ * hands cupped in his lap. What he raised has turned on him: the dog he raised
+ * stands growling at him, and the cow tied at the post lowers her horns.
+ * Long shadows across the stone courtyard.
  */
 
 const FAR: Pt[] = [[0, 250], [70, 214], [140, 238], [210, 192], [280, 236], [350, 206], [420, 232], [490, 184], [550, 226], [600, 212]];
@@ -27,7 +28,7 @@ export default function LayunChoBhaagChaatiCover({ className }: { className?: st
       className={className}
       viewBox={`0 0 ${S} ${S}`}
       role="img"
-      aria-label="Layun cho bhaag chaati: on a winter afternoon an old man sits on the doorstep of his slate-roofed house, hands cupped in his lap, his dog beside him and the cattle post empty"
+      aria-label="Layun cho bhaag chaati: on a winter afternoon an old man sits on the doorstep of his slate-roofed house, hands cupped in his lap, while the dog he raised growls at him and his cow lowers her horns"
     >
       <defs>
         <linearGradient id="lc-sky" x1="0" y1="0" x2="0" y2="1">
@@ -88,21 +89,50 @@ export default function LayunChoBhaagChaatiCover({ className }: { className?: st
       <rect x="140" y="370" width="76" height="8" fill="#6B4A2E" />
       <rect x="134" y="466" width="88" height="10" fill="#A9A296" />
 
-      {/* the empty cattle post and its bell */}
+      {/* the cattle post */}
       <rect x="466" y="404" width="9" height="76" fill="#6B4A2E" />
-      <path d="M475 416 q14 8 6 22 q-8 10 -2 18" fill="none" stroke="#8C7552" strokeWidth="2.5" />
-      <path d="M476 440 l7 0 l3 12 l-13 0 Z" fill="#C9A24A" />
 
-      {/* his dog, lying near him */}
-      <g transform="translate(286 500)">
-        <ellipse cx="0" cy="0" rx="30" ry="11" fill="#A97E52" />
-        <ellipse cx="-6" cy="3" rx="14" ry="6" fill="#E9DCC6" />
-        <circle cx="-30" cy="-7" r="9.5" fill="#A97E52" />
-        <ellipse cx="-38" cy="-4" rx="6" ry="4" fill="#A97E52" />
-        <path d="M-27 -15 L-22 -6 L-31 -8 Z" fill="#7A5634" />
-        <circle cx="-42" cy="-5" r="1.6" fill="#2A2420" />
-        <rect x="-44" y="6" width="22" height="5" rx="2.5" fill="#A97E52" />
-        <path d="M28 -2 q14 -4 16 -14" fill="none" stroke="#A97E52" strokeWidth="5" strokeLinecap="round" />
+      {/* the cow he raised, tied at the post, head lowered, horns toward him */}
+      <ellipse cx="424" cy="490" rx="44" ry="6" fill="#3B3631" opacity="0.18" />
+      <g transform="translate(420 488)">
+        <path d="M36 -52 q7 10 4 28" fill="none" stroke="#5A3D2B" strokeWidth="2.5" strokeLinecap="round" />
+        <ellipse cx="40" cy="-22" rx="2.6" ry="4.5" fill="#3E2A1E" />
+        <rect x="-24" y="-34" width="6" height="32" fill="#5A3D2B" />
+        <rect x="20" y="-34" width="6" height="32" fill="#5A3D2B" />
+        <rect x="-30" y="-60" width="68" height="32" rx="13" fill="#6B4A34" />
+        <rect x="-14" y="-34" width="6" height="32" fill="#634431" />
+        <rect x="28" y="-34" width="6" height="32" fill="#634431" />
+        <path d="M-25 -2 h7 v3 h-7 Z M-15 -2 h7 v3 h-7 Z M19 -2 h7 v3 h-7 Z M27 -2 h7 v3 h-7 Z" fill="#2E211A" />
+        <path d="M-28 -56 L-46 -40 L-40 -27 L-24 -34 Z" fill="#6B4A34" />
+        <ellipse cx="-50" cy="-32" rx="11" ry="8" transform="rotate(-25 -50 -32)" fill="#6B4A34" />
+        <ellipse cx="-58" cy="-25" rx="6" ry="5" fill="#8C6A52" />
+        <ellipse cx="-42" cy="-41" rx="4.5" ry="2.2" transform="rotate(-30 -42 -41)" fill="#5A3D2B" />
+        <circle cx="-52" cy="-35" r="1.3" fill="#1E1612" />
+        <path d="M-48 -40 q-10 -6 -17 -2 M-43 -43 q-7 -8 -15 -8" fill="none" stroke="#EADFC6" strokeWidth="3" strokeLinecap="round" />
+        <path d="M-35 -39 l6 0 l2 9 l-10 0 Z" fill="#C9A24A" />
+        <path d="M-67 -31 l-7 -2 M-67 -25 l-8 1" stroke="#5A4A3E" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+      </g>
+      <path d="M389 442 Q430 408 471 418" fill="none" stroke="#8C7552" strokeWidth="2.5" strokeLinecap="round" />
+
+      {/* the dog he raised, standing and growling at him */}
+      <ellipse cx="300" cy="502" rx="28" ry="5" fill="#3B3631" opacity="0.18" />
+      <g transform="translate(302 500)">
+        <path d="M20 -20 q9 -9 6 -22" fill="none" stroke="#A97E52" strokeWidth="4.5" strokeLinecap="round" />
+        <rect x="12" y="-14" width="5" height="16" fill="#8E6640" />
+        <rect x="-15" y="-14" width="5" height="16" fill="#8E6640" />
+        <ellipse cx="0" cy="-17" rx="24" ry="9.5" fill="#A97E52" />
+        <ellipse cx="-12" cy="-12" rx="9" ry="5" fill="#E9DCC6" />
+        <rect x="18" y="-14" width="5" height="16" fill="#A97E52" />
+        <rect x="-9" y="-14" width="5" height="16" fill="#A97E52" />
+        <path d="M-12 -24 l3 -6 l3 5 l3 -6 l3 5 l3 -6 l3 6" fill="#8C6240" />
+        <path d="M-16 -24 L-26 -32 L-30 -20 L-18 -14 Z" fill="#A97E52" />
+        <circle cx="-30" cy="-28" r="8.5" fill="#A97E52" />
+        <path d="M-27 -36 L-22 -27 L-31 -29 Z" fill="#7A5634" />
+        <path d="M-36 -30 L-46 -27 L-46 -24 L-37 -22 Z" fill="#A97E52" />
+        <path d="M-46 -24 L-36 -22 L-46 -19 Z" fill="#3A2420" />
+        <path d="M-45 -24 l2 1.5 l2 -1.5 l2 1.5 l2 -1.5" fill="none" stroke="#FFFFFF" strokeWidth="1" />
+        <circle cx="-33" cy="-30" r="1.4" fill="#2A2420" />
+        <path d="M-52 -31 l-6 -3 M-53 -24 l-7 0 M-52 -17 l-6 3" stroke="#5A4A3E" strokeWidth="1.5" strokeLinecap="round" opacity="0.7" />
       </g>
 
       {/* the old man on his doorstep, hands cupped in his lap */}
