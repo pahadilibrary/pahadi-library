@@ -38,7 +38,7 @@ export function regionOf(song: Placeable): RegionKey | null {
 export function languageOf(song: Placeable): string {
   if (song.language && song.language.trim()) return song.language.trim();
   const r = (song.region ?? '').toLowerCase();
-  if (r.includes('jaunpur')) return 'Jaunpuri';
+  if (r.includes('jaunpur')) return 'Jaunpuri Garhwali';
   if (r.includes('garhwal')) return 'Garhwali';
   if (r.includes('kumaon')) return 'Kumaoni';
   if (r.includes('jaunsar')) return 'Jaunsari';

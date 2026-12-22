@@ -206,7 +206,7 @@ export default function JamnaPaarBijoriCover({ className }: { className?: string
         <path d="M46 -135 L52 -140" stroke={HER_SKIN} strokeWidth="2" strokeLinecap="round" />
       </g>
 
-      <CoverTitle lines={['Jamna paar', 'bijori']} overline="JAUNPURI" />
+      <CoverTitle lines={['Jamna paar', 'bijori']} overline="JAUNPURI GARHWALI" />
     </svg>
   );
 }

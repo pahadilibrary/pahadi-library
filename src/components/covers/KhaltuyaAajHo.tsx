@@ -29,7 +29,7 @@ const B = { skin: '#94633F', coat: '#34466B', sash: '#C9A23A', turban: '#C9A23A'
 /* her: fair, black wool ghaghra with a white border, sky-blue blouse, cream shawl */
 const HER_SKIN = '#EFD6C0';
 
-function Warrior({ x, y, s, flip, c }: { x: number; y: number; s: number; flip?: boolean; c: typeof A }) {
+function Warrior({ x, y, s, flip, axe, c }: { x: number; y: number; s: number; flip?: boolean; axe?: boolean; c: typeof A }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
       {/* legs in a wide stance */}
@@ -43,6 +43,14 @@ function Warrior({ x, y, s, flip, c }: { x: number; y: number; s: number; flip?:
       {/* sash with a hanging end */}
       <path d="M-13.5 -76 L14.5 -76 L15 -67 L-14 -67 Z" fill={c.sash} />
       <path d="M-11 -67 L-15 -44 L-8 -45 L-5 -67 Z" fill={c.sash} />
+      {axe ? (
+        /* the danguri, tucked into the sash */
+        <g transform="rotate(-18 -4 -72)">
+          <path d="M-4 -86 L-4 -52" stroke="#6B4A2E" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M-4 -86 Q-14 -88 -15 -80 Q-10 -80 -4 -78 Z" fill="#B9C0C4" />
+          <path d="M-15 -80.5 Q-14.5 -86.5 -10 -87.2" fill="none" stroke="#E6EAEC" strokeWidth="1" />
+        </g>
+      ) : null}
       {/* sword arm raised */}
       <path d="M-3 -103 Q-13 -124 -7 -141" fill="none" stroke={c.coat} strokeWidth="7" strokeLinecap="round" />
       {/* neck and head */}
@@ -163,7 +171,7 @@ export default function KhaltuyaAajHoCover({ className }: { className?: string }
 
       {/* the two warriors */}
       <Warrior x={132} y={586} s={1.5} c={A} />
-      <Warrior x={468} y={586} s={1.5} flip c={B} />
+      <Warrior x={468} y={586} s={1.5} flip axe c={B} />
 
       {/* her, between them, arms out */}
       <g transform="translate(300 588) scale(1.45)">
@@ -191,7 +199,7 @@ export default function KhaltuyaAajHoCover({ className }: { className?: string }
         <circle cx="0" cy="-131" r="1.6" fill="#C8CCD2" />
       </g>
 
-      <CoverTitle lines={['Khaltuya', 'aaj ho']} overlineColor="#3E3848" />
+      <CoverTitle lines={['Khaltuya', 'aaj ho']} overline="JAUNPURI GARHWALI" overlineColor="#3E3848" />
     </svg>
   );
 }
