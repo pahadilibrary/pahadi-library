@@ -26,3 +26,28 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   'jamna-paar-bijori': JamnaPaarBijori,
   'khaltuya-aaj-ho': KhaltuyaAajHo,
 };
+
+/**
+ * Each cover's seal colour (the play button stamped on it), picked from the
+ * cover's own palette. `ink` is the play mark's colour: cream unless the seal
+ * is light enough to need a dark mark.
+ */
+export const COVER_ACCENTS: Record<string, { color: string; ink?: string }> = {
+  'Jidyeri-Ghasyari': { color: '#6B3D7A' },
+  'kabhi-sila-pakhon': { color: '#5E5B80' },
+  '-layu-cho-bhaag-chaati-ki-lyrics': { color: '#4E6272' },
+  'nayu-nayu-byo-ch': { color: '#2E6A8E' },
+  'rog-puraanu-kate': { color: '#A12A2F' },
+  'teri-pida-ma-dwi-aansu': { color: '#E2C27A', ink: '#0F141B' },
+  'saera-basgyal': { color: '#A8742C' },
+  'barkha-chaumasi': { color: '#2E4A3B' },
+  'jamna-paar-bijori': { color: '#2E3A7A' },
+  'khaltuya-aaj-ho': { color: '#C46E1E' },
+};
+
+export const DARK_SEAL = { color: '#0F141B', ink: '#F7F5F0' };
+
+export function coverAccent(slug: string): { color: string; ink: string } {
+  const a = COVER_ACCENTS[slug];
+  return a ? { color: a.color, ink: a.ink ?? '#F7F5F0' } : DARK_SEAL;
+}

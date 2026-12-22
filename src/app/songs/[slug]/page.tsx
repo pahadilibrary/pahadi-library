@@ -6,6 +6,9 @@ import { languageOf, regionOf } from '@/lib/regions';
 import LyricsView from '@/components/LyricsView';
 import SongCard from '@/components/SongCard';
 import SongCover from '@/components/SongCover';
+import { ListenButton, ListenCover, ListenProvider } from '@/components/SongPlayer';
+import { coverAccent } from '@/components/covers';
+import { hasListen } from '@/lib/media';
 
 export const dynamic = 'force-dynamic';
 
@@ -74,10 +77,13 @@ export async function generateMetadata({
 
 export default async function SongDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { slug } = await params;
+  const { listen } = await searchParams;
   const song = await getSongBySlug(slug);
   if (!song) notFound();
 
@@ -145,6 +151,35 @@ export default async function SongDetailPage({
     ],
   };
 
+  const seal = coverAccent(song.slug);
+  const hero = (
+    <div className="hf-wrap">
+      <div className="hf-song-cover">
+        <ListenCover color={seal.color} ink={seal.ink}>
+          <div className="hf-card-mat">
+            <SongCover slug={song.slug} title={song.title} className="hf-card-art" />
+          </div>
+        </ListenCover>
+      </div>
+      <div className="hf-song-info">
+        <Link href="/songs" className="hf-label" style={{ textDecoration: 'none' }}>← All songs</Link>
+        <h1>{song.title.trim()}</h1>
+        {song.artist?.trim() ? <p className="hf-song-artist">{song.artist.trim()}</p> : null}
+        <ListenButton />
+        {facts.length > 0 && (
+          <dl className="hf-song-facts">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -155,33 +190,13 @@ export default async function SongDetailPage({
         <div className="hf-song-backdrop" aria-hidden="true">
           <SongCover slug={song.slug} title={song.title} />
         </div>
-        <div className="hf-wrap">
-          <div className="hf-song-cover">
-            <div className="hf-card-mat">
-              <SongCover slug={song.slug} title={song.title} className="hf-card-art" />
-            </div>
-          </div>
-          <div className="hf-song-info">
-            <Link href="/songs" className="hf-label" style={{ textDecoration: 'none' }}>← All songs</Link>
-            <h1>{song.title.trim()}</h1>
-            {song.artist?.trim() ? <p className="hf-song-artist">{song.artist.trim()}</p> : null}
-            {facts.length > 0 && (
-              <dl className="hf-song-facts">
-                {facts.map((f) => (
-                  <div key={f.label}>
-                    <dt>{f.label}</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {song.audio_url ? (
-              <audio className="hf-audio" controls preload="none" src={song.audio_url}>
-                Your browser can&apos;t play this recording.
-              </audio>
-            ) : null}
-          </div>
-        </div>
+        {hasListen(song.audio_url) ? (
+          <ListenProvider url={song.audio_url.trim()} title={song.title.trim()} artist={song.artist} autoStart={listen === '1'}>
+            {hero}
+          </ListenProvider>
+        ) : (
+          hero
+        )}
       </section>
 
       <div className="hf-song-body">

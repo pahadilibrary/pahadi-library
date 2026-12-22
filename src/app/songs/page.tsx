@@ -14,6 +14,7 @@ interface SongMeta {
   region?: string | null;
   district?: string | null;
   image?: string | null;
+  audioUrl?: string | null;
 }
 
 export default function SongsPage() {

@@ -269,6 +269,10 @@ export default function AdminSongForm() {
               <label>Occasion</label>
               <input type="text" value={form.occasion} onChange={e => update('occasion', e.target.value)} placeholder="e.g. Wedding, Harvest, Holi" />
             </div>
+            <div className="admin-form-field">
+              <label>Listen link</label>
+              <input type="url" value={form.audio_url} onChange={e => update('audio_url', e.target.value)} placeholder="YouTube link, e.g. https://youtu.be/… (or an audio file URL)" />
+            </div>
           </div>
         </div>
 
