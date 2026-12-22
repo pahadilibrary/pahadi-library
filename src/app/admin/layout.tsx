@@ -30,7 +30,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (res.ok) {
       setAuthenticated(true);
     } else {
-      setError('Invalid password');
+      const data = await res.json().catch(() => ({}));
+      setError(data.error || 'Invalid password');
     }
   }
 

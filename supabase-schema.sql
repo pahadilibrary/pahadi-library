@@ -71,38 +71,17 @@ alter table songs enable row level security;
 alter table submissions enable row level security;
 alter table newsletter_subscribers enable row level security;
 
--- Songs: anyone can read published songs
+-- The website reads and writes only through the server (service role key), which
+-- bypasses RLS. So the public (anon) key gets one rule: read published songs.
+-- Never add a policy without "to <role>": it would apply to everyone.
 create policy "Public can read published songs"
-  on songs for select
+  on songs for select to anon, authenticated
   using (status = 'published');
 
--- Songs: service role can do everything (admin API routes use service role)
-create policy "Service role full access to songs"
-  on songs for all
-  using (true)
-  with check (true);
+-- Submissions and newsletter: no public rules at all (server only).
+revoke all on submissions, newsletter_subscribers from anon, authenticated;
+revoke insert, update, delete, truncate on songs from anon, authenticated;
 
--- Submissions: anyone can insert (public contribute form)
-create policy "Public can submit"
-  on submissions for insert
-  with check (true);
-
--- Submissions: service role can do everything
-create policy "Service role full access to submissions"
-  on submissions for all
-  using (true)
-  with check (true);
-
--- Newsletter: anyone can insert
-create policy "Public can subscribe"
-  on newsletter_subscribers for insert
-  with check (true);
-
--- Newsletter: service role can do everything
-create policy "Service role full access to newsletter"
-  on newsletter_subscribers for all
-  using (true)
-  with check (true);
 
 -- 6. INDEXES for performance
 create index if not exists idx_songs_slug on songs (slug);

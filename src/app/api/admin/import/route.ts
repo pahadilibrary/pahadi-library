@@ -1,10 +1,41 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as cheerio from 'cheerio';
+import { isAdminAuthenticated } from '@/lib/admin-auth';
 
-function detectSite(url: string): 'garhwalii' | 'garhwalisonglyrics' | 'unknown' {
-  if (url.includes('garhwalii.com')) return 'garhwalii';
-  if (url.includes('garhwalisonglyrics.com')) return 'garhwalisonglyrics';
+type Site = 'garhwalii' | 'garhwalisonglyrics' | 'unknown';
+
+// Checks the real hostname, not a substring, so a link like
+// https://other.example/?garhwalii.com cannot make the server fetch other addresses.
+function detectSite(url: string): Site {
+  let u: URL;
+  try { u = new URL(url); } catch { return 'unknown'; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return 'unknown';
+  if (u.username || u.password || u.port) return 'unknown';
+  const h = u.hostname.toLowerCase();
+  if (h === 'garhwalii.com' || h.endsWith('.garhwalii.com')) return 'garhwalii';
+  if (h === 'garhwalisonglyrics.com' || h.endsWith('.garhwalisonglyrics.com')) return 'garhwalisonglyrics';
   return 'unknown';
+}
+
+// Fetches only from the two supported sites, following redirects only between them.
+async function fetchPage(url: string): Promise<string> {
+  let current = url;
+  for (let hop = 0; hop < 5; hop++) {
+    const res = await fetch(current, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
+    });
+    const location = res.headers.get('location');
+    if (res.status >= 300 && res.status < 400 && location) {
+      current = new URL(location, current).toString();
+      if (detectSite(current) === 'unknown') throw new Error('The page redirected to an unsupported site');
+      continue;
+    }
+    if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+    return res.text();
+  }
+  throw new Error('Too many redirects');
 }
 
 function cleanText(text: string): string {
@@ -16,11 +47,7 @@ function cleanText(text: string): string {
 }
 
 async function scrapeGarhwalii(url: string) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
-  });
-  if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
-  const html = await res.text();
+  const html = await fetchPage(url);
   const $ = cheerio.load(html);
 
   const title = $('h1.post-title, h1.entry-title').first().text().trim();
@@ -65,11 +92,7 @@ async function scrapeGarhwalii(url: string) {
 }
 
 async function scrapeGarhwaliSongLyrics(url: string) {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
-  });
-  if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
-  const html = await res.text();
+  const html = await fetchPage(url);
   const $ = cheerio.load(html);
 
   const title = $('article h1, main h1').first().text().trim();
@@ -106,8 +129,12 @@ async function scrapeGarhwaliSongLyrics(url: string) {
 }
 
 export async function POST(req: NextRequest) {
-  const { url } = await req.json();
-  if (!url) return NextResponse.json({ error: 'URL is required' }, { status: 400 });
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const { url } = await req.json().catch(() => ({ url: '' }));
+  if (!url || typeof url !== 'string') return NextResponse.json({ error: 'URL is required' }, { status: 400 });
 
   const site = detectSite(url);
   if (site === 'unknown') {

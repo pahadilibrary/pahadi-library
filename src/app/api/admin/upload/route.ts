@@ -8,9 +8,9 @@ export async function POST(request: NextRequest) {
   }
 
   const formData = await request.formData();
-  const file = formData.get('file') as File;
+  const file = formData.get('file');
 
-  if (!file) {
+  if (!(file instanceof File)) {
     return NextResponse.json({ error: 'No file provided' }, { status: 400 });
   }
 
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
   const supabase = createAdminClient();
 
   // Generate unique filename
-  const ext = file.name.split('.').pop() || 'jpg';
+  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' } as Record<string, string>)[file.type];
   const filename = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
 
   const { error } = await supabase.storage

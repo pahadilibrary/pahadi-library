@@ -26,8 +26,9 @@ export default function ContributePage() {
     setForm(prev => ({ ...prev, [field]: value }));
   }
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const website = String(new FormData(e.currentTarget).get('website') ?? '');
     setSubmitting(true);
     setError('');
 
@@ -46,6 +47,7 @@ export default function ContributePage() {
       cultural_context: form.cultural_context,
       youtube_link: form.youtube_link,
       email: form.email,
+      website,
     };
 
     const res = await fetch('/api/submissions', {
@@ -128,6 +130,13 @@ export default function ContributePage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
+                {/* Spam trap: hidden from people, bots fill it in */}
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>
+                    Website
+                    <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                  </label>
+                </div>
                 <div className={styles.formGrid}>
                   <div className={styles.formField}>
                     <label>Your Name *</label>

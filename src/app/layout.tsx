@@ -4,6 +4,7 @@ import { Instrument_Serif, Newsreader, Bricolage_Grotesque, Caveat, Tiro_Devanag
 import './globals.css';
 import './himalaya.css';
 import LayoutShell from '@/components/LayoutShell';
+import { jsonLd } from '@/lib/validate';
 
 // Display — big headlines, song titles
 const instrumentSerif = Instrument_Serif({
@@ -147,8 +148,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${newsreader.variable} ${bricolage.variable} ${caveat.variable} ${tiroDevanagari.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }} />
         <LayoutShell>{children}</LayoutShell>
       </body>
       {/* Google Analytics */}

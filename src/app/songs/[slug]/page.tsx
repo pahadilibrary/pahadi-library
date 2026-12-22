@@ -9,6 +9,7 @@ import SongCover from '@/components/SongCover';
 import { ListenButton, ListenCover, ListenProvider } from '@/components/SongPlayer';
 import { coverAccent } from '@/components/covers';
 import { hasListen } from '@/lib/media';
+import { jsonLd as safeJsonLd } from '@/lib/validate';
 
 export const dynamic = 'force-dynamic';
 
@@ -182,8 +183,8 @@ export default async function SongDetailPage({
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbJsonLd) }} />
 
       {/* The song's own cover, mounted, with itself blurred into mist behind */}
       <section className="hf-song-hero">
