@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import BarkhaChaumasi from './BarkhaChaumasi';
 import JamnaPaarBijori from './JamnaPaarBijori';
+import KhaltuyaAajHo from './KhaltuyaAajHo';
 import JidyeriGhasyari from './JidyeriGhasyari';
 import KabhiSilaPakhon from './KabhiSilaPakhon';
 import LayunChoBhaagChaati from './LayunChoBhaagChaati';
@@ -23,4 +24,5 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   'saera-basgyal': SaeraBasgyal,
   'barkha-chaumasi': BarkhaChaumasi,
   'jamna-paar-bijori': JamnaPaarBijori,
+  'khaltuya-aaj-ho': KhaltuyaAajHo,
 };
