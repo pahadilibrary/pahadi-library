@@ -7,6 +7,7 @@ import KabhiSilaPakhon from './KabhiSilaPakhon';
 import LayunChoBhaagChaati from './LayunChoBhaagChaati';
 import NayuNayuByoCh from './NayuNayuByoCh';
 import RogPuraanuKate from './RogPuraanuKate';
+import SachManaNaMana from './SachManaNaMana';
 import SaeraBasgyal from './SaeraBasgyal';
 import TeriPidaMaDwiAansu from './TeriPidaMaDwiAansu';
 
@@ -25,6 +26,7 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   'barkha-chaumasi': BarkhaChaumasi,
   'jamna-paar-bijori': JamnaPaarBijori,
   'khaltuya-aaj-ho': KhaltuyaAajHo,
+  'sach-mana-na-mana': SachManaNaMana,
 };
 
 /**
@@ -43,6 +45,7 @@ export const COVER_ACCENTS: Record<string, { color: string; ink?: string }> = {
   'barkha-chaumasi': { color: '#2E4A3B' },
   'jamna-paar-bijori': { color: '#2E3A7A' },
   'khaltuya-aaj-ho': { color: '#C46E1E' },
+  'sach-mana-na-mana': { color: '#1F6B66' },
 };
 
 export const DARK_SEAL = { color: '#0F141B', ink: '#F7F5F0' };
