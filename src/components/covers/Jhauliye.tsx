@@ -161,24 +161,24 @@ export default function JhauliyeCover({ className }: { className?: string }) {
       {TUFTS.map((t, i) => (
         <path key={`t${i}`} d={`M${t.x.toFixed(1)} ${t.y.toFixed(1)} l-4 -9 M${t.x.toFixed(1)} ${t.y.toFixed(1)} l0 -11 M${t.x.toFixed(1)} ${t.y.toFixed(1)} l4 -9`} stroke="#9C8A58" strokeWidth="1.6" strokeLinecap="round" />
       ))}
-      {[[524, 434, 14], [584, 448, 10], [30, 452, 10]].map(([x, y, r], i) => (
+      {[[214, 444, 12], [580, 436, 10]].map(([x, y, r], i) => (
         <g key={`rk${i}`}>
           <path d={`M${x - r} ${y + 3} Q${x - r * 0.7} ${y - r * 0.8} ${x} ${y - r * 0.85} Q${x + r * 0.8} ${y - r * 0.6} ${x + r} ${y + 3} Z`} fill="#9C978B" />
           <path d={`M${x - r * 0.4} ${y - r * 0.55} Q${x} ${y - r * 0.85} ${x + r * 0.5} ${y - r * 0.5}`} fill="none" stroke="#B5B0A4" strokeWidth="2" />
         </g>
       ))}
       {/* a cairn of stones by the road, the way travellers leave them */}
-      <ellipse cx="560" cy="470" rx="17" ry="6" fill="#8F8B80" />
-      <ellipse cx="559" cy="461" rx="13" ry="5" fill="#A7A398" />
-      <ellipse cx="561" cy="453" rx="9.5" ry="4" fill="#8C887E" />
-      <ellipse cx="560" cy="446" rx="6" ry="3" fill="#B5B1A6" />
+      <ellipse cx="42" cy="476" rx="17" ry="6" fill="#8F8B80" />
+      <ellipse cx="41" cy="467" rx="13" ry="5" fill="#A7A398" />
+      <ellipse cx="43" cy="459" rx="9.5" ry="4" fill="#8C887E" />
+      <ellipse cx="42" cy="452" rx="6" ry="3" fill="#B5B1A6" />
 
       <path d={polygon([[0, 486], [200, 478], [400, 470], [600, 460], [600, 600], [0, 600]])} fill="#DDCFB0" />
       <path d="M0 486 L200 478 L400 470 L600 460" fill="none" stroke="#B9A57A" strokeWidth="2.4" />
       {PEBBLES.map((p, i) => <ellipse key={`p${i}`} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} rx={p.rx.toFixed(1)} ry={(p.rx * 0.5).toFixed(1)} fill="#C9BC9C" />)}
 
       {/* the pony, loaded with wool and salt */}
-      <g transform="translate(92 590) scale(2.05)">
+      <g transform="translate(510 590) scale(-1.9 1.9)">
         <path d="M-35 -60 Q-47 -50 -43 -26" fill="none" stroke="#3A2A20" strokeWidth="4.5" strokeLinecap="round" />
         <path d="M-34 -58 Q-42 -46 -38 -30" fill="none" stroke="#4A3828" strokeWidth="2.5" strokeLinecap="round" />
         <path d="M-23 -40 L-21 -2 L-17 -2 L-17 -40 Z" fill="#5A3E2C" />
@@ -213,10 +213,10 @@ export default function JhauliyeCover({ className }: { className?: string }) {
       </g>
 
       {/* the lead rope, from the pony's halter to his hand */}
-      <path d="M211 427 Q218 466 238 476" fill="none" stroke="#7A6448" strokeWidth="1.7" strokeLinecap="round" />
+      <path d="M400 437 Q372 482 334 477" fill="none" stroke="#7A6448" strokeWidth="1.7" strokeLinecap="round" />
 
       {/* him: looking at her, his hand at the cap he has tilted */}
-      <g transform="translate(272 590) scale(1.62)">
+      <g transform="translate(300 590) scale(-1.62 1.62)">
         <path d="M-9 0 L-7 -50 L0 -50 L-2 0 Z" fill="#CFC6B4" />
         <path d="M3 0 L2 -50 L10 -50 L12 0 Z" fill="#DCD4C3" />
         <ellipse cx="-3" cy="0.5" rx="7" ry="2.6" fill="#2B2420" />
@@ -251,7 +251,7 @@ export default function JhauliyeCover({ className }: { className?: string }) {
       </g>
 
       {/* her: pointing him the way, down to the bridge */}
-      <g transform="translate(452 590) scale(1.62)">
+      <g transform="translate(128 590) scale(-1.62 1.62)">
         <path d="M-15 -2 L-12 -104 Q0 -110 12 -104 L16 -2 Q0 2 -15 -2 Z" fill="#3E4A5A" />
         <path d="M-4 -60 L-6 -12 M6 -60 L7 -12" stroke="#344050" strokeWidth="1.3" />
         <path d="M-15 -2 Q0 2 16 -2 L15.6 -13 Q0 -9 -14.6 -13 Z" fill="#B8452F" />
@@ -285,9 +285,9 @@ export default function JhauliyeCover({ className }: { className?: string }) {
         <circle cx="-3.6" cy="-120" r="2.5" fill="#E3958A" opacity="0.5" />
         <circle cx="6.8" cy="-117.2" r="1.6" fill="none" stroke="#C8CCD2" strokeWidth="0.9" />
         {/* her arm, pointing down the road to the bridge */}
-        <path d="M-7 -100 Q-17 -115 -25.5 -133" fill="none" stroke="#E9DFC9" strokeWidth="6.5" strokeLinecap="round" />
-        <circle cx="-26" cy="-135" r="3.4" fill={HER_SKIN} />
-        <path d="M-27 -138 L-30 -145" stroke={HER_SKIN} strokeWidth="2.1" strokeLinecap="round" />
+        <path d="M-7 -100 Q-22 -107 -35.5 -118.5" fill="none" stroke="#E9DFC9" strokeWidth="6.5" strokeLinecap="round" />
+        <circle cx="-38" cy="-120.5" r="3.4" fill={HER_SKIN} />
+        <path d="M-41 -122.2 L-47 -126" stroke={HER_SKIN} strokeWidth="2.1" strokeLinecap="round" />
       </g>
 
       <CoverTitle lines={['Jhauliye']} overline="PAHARI" />
