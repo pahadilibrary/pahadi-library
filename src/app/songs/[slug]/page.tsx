@@ -8,6 +8,8 @@ import SongCard from '@/components/SongCard';
 import SongCover from '@/components/SongCover';
 import { ListenButton, ListenCover, ListenProvider } from '@/components/SongPlayer';
 import { coverAccent } from '@/components/covers';
+import ReviewVideo from '@/components/ReviewVideo';
+import { reviewFor } from '@/lib/song-reviews';
 import { hasListen } from '@/lib/media';
 import { jsonLd as safeJsonLd } from '@/lib/validate';
 
@@ -153,6 +155,7 @@ export default async function SongDetailPage({
   };
 
   const seal = coverAccent(song.slug);
+  const review = reviewFor(song.slug);
   const hero = (
     <div className="hf-wrap">
       <div className="hf-song-cover">
@@ -238,6 +241,21 @@ export default async function SongDetailPage({
                 <p className="hf-hand">when it&apos;s sung, and why</p>
               </div>
               <div className="hf-story-text">{song.cultural_context.trim()}</div>
+            </section>
+          )}
+
+          {/* Someone else's video review of the song */}
+          {review && (
+            <section className="hf-story hf-review" aria-labelledby="review-heading">
+              <div className="hf-story-side">
+                <span className="hf-label">A closer look</span>
+                <h2 id="review-heading" className="hf-h2" style={{ fontSize: 'clamp(34px, 4vw, 48px)' }}>The song, explained</h2>
+                <p className="hf-review-note">
+                  For a detailed review, visit {review.by}&apos;s YouTube channel,{' '}
+                  <a href={review.channelUrl} target="_blank" rel="noopener noreferrer">{review.channel}</a>.
+                </p>
+              </div>
+              <ReviewVideo videoId={review.videoId} title={review.videoTitle} />
             </section>
           )}
 

@@ -139,6 +139,23 @@ export function ListenProvider({
     };
   }, [open, videoId]);
 
+  /* a review video on the page started: pause the song */
+  useEffect(() => {
+    const pause = () => {
+      try {
+        if (typeof player.current?.pauseVideo === 'function') player.current.pauseVideo();
+      } catch { /* player not ready yet */ }
+      audio.current?.pause();
+    };
+    window.addEventListener('hf:pause-song', pause);
+    return () => window.removeEventListener('hf:pause-song', pause);
+  }, []);
+
+  /* the song started: let a review video on the page stop */
+  useEffect(() => {
+    if (playing) window.dispatchEvent(new Event('hf:song-play'));
+  }, [playing]);
+
   /* room at the bottom of the page for the dock */
   useEffect(() => {
     document.body.classList.toggle('hf-has-player', open);

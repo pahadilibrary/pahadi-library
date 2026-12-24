@@ -1199,6 +1199,68 @@ body {
   white-space: pre-line;
 }
 
+/* A closer look: someone's video review of the song */
+.hf-review-note {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.hf-review-note a { color: var(--deodar); text-decoration: underline; text-underline-offset: 3px; }
+.hf-review-note a:hover { color: var(--ink); }
+
+.hf-review-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--night);
+  box-shadow: 0 1px 0 rgba(30, 34, 38, 0.04), 0 26px 40px -26px rgba(30, 34, 38, 0.45);
+}
+.hf-review-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.hf-review-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--night);
+  cursor: pointer;
+}
+.hf-review-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s ease;
+}
+.hf-review-poster:hover img { filter: brightness(0.85); }
+.hf-review-poster:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.hf-review-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(15, 20, 27, 0.78);
+  border: 2px solid rgba(247, 245, 240, 0.9);
+  transition: transform 0.25s ease;
+}
+.hf-review-play svg { width: 28px; height: 28px; margin-left: 4px; fill: #F7F5F0; }
+.hf-review-poster:hover .hf-review-play { transform: scale(1.08); }
+
 @media (max-width: 760px) {
   .hf-story { grid-template-columns: 1fr; }
   .hf-song-cover { width: 200px; }
