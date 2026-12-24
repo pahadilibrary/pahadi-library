@@ -607,11 +607,14 @@ body {
 .hf-song-cover-listen .hf-card-art { transition: filter 0.3s ease; }
 .hf-song-cover-listen:hover .hf-card-art { filter: brightness(0.92); }
 .hf-song-cover-listen:hover .hf-seal { transform: scale(1.08) rotate(-4deg); }
+/* sized as a share of the cover, so it covers the same corner of the
+   picture whether the cover is drawn large (desktop) or small (phones) */
 .hf-song-cover-listen .hf-seal {
-  right: 16px;
-  bottom: 18px;
-  width: 66px;
-  height: 66px;
+  right: 5.6%;
+  bottom: 6.3%;
+  width: 23%;
+  height: auto;
+  aspect-ratio: 1 / 1;
 }
 
 .hf-card-body {
