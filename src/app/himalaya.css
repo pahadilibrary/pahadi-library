@@ -545,7 +545,7 @@ body {
 }
 .hf-card-blank svg { width: 100%; height: 50%; fill: var(--slate-blue); opacity: 0.25; }
 
-/* the card's parts are separate links: cover, label, and the play button */
+/* the card's parts are separate links: cover and label */
 .hf-card a { color: inherit; text-decoration: none; }
 .hf-card-matwrap {
   position: relative;
@@ -571,15 +571,6 @@ body {
 }
 .hf-seal-svg { display: block; width: 100%; height: 100%; }
 .hf-seal:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-.hf-card-play {
-  right: 19px;
-  bottom: 19px;
-  width: 56px;
-  height: 56px;
-}
-.hf-card-art { transition: filter 0.3s ease; }
-.hf-card-matwrap:hover .hf-card-art { filter: brightness(0.9); }
-.hf-card-matwrap:hover .hf-seal,
 .hf-seal:hover { transform: scale(1.1) rotate(-4deg); }
 
 /* while a song plays, its seal shows pause and breathes */
@@ -613,6 +604,7 @@ body {
 }
 .hf-cover-hit:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 .hf-song-cover-listen .hf-seal { z-index: 2; }
+.hf-song-cover-listen .hf-card-art { transition: filter 0.3s ease; }
 .hf-song-cover-listen:hover .hf-card-art { filter: brightness(0.92); }
 .hf-song-cover-listen:hover .hf-seal { transform: scale(1.08) rotate(-4deg); }
 .hf-song-cover-listen .hf-seal {
@@ -1217,10 +1209,15 @@ body {
    ========================================================== */
 
 .lyrics-reader {
-  margin-top: 20px;
-  margin-bottom: 0;
+  /* The reader keeps the same padding by day and by night, pulled out into
+     the page gutter by an equal negative margin. By day it is invisible and
+     the text lines up with the page; at night only the colours change, so
+     nothing reflows or moves. */
+  --reader-pad: calc(var(--gutter) * 0.75);
+  margin: calc(20px - var(--reader-pad)) calc(var(--reader-pad) * -1) calc(var(--reader-pad) * -1);
+  padding: var(--reader-pad);
   border-radius: 22px;
-  transition: background 0.35s ease, color 0.35s ease, padding 0.35s ease;
+  transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .lyrics-toolbar {
@@ -1250,6 +1247,12 @@ body {
   transition: all 0.25s ease;
 }
 .lyrics-night-btn:hover { border-color: var(--ink-faint); color: var(--ink); }
+
+/* "Night" and "Day" share one slot, as wide as the longer word, so the
+   button keeps its size when it flips */
+.lyrics-night-label { display: inline-grid; justify-items: center; }
+.lyrics-night-label > span { grid-area: 1 / 1; }
+.lyrics-night-label > .is-off { visibility: hidden; }
 
 .lyrics-panels {
   display: grid;
@@ -1313,10 +1316,9 @@ body {
   line-height: 2.05;
 }
 
-/* Night reading */
+/* Night reading — colours only; the size never changes */
 .lyrics-reader.is-night {
   background: var(--night);
-  padding: clamp(22px, 4vw, 44px);
   box-shadow: 0 30px 60px -40px rgba(15, 20, 27, 0.9);
 }
 .lyrics-reader.is-night .lyrics-panel-title,
@@ -1326,6 +1328,11 @@ body {
 .lyrics-reader.is-night .lyrics-lang-pill.is-active { background: var(--gold); border-color: var(--gold); color: #10151C; }
 .lyrics-reader.is-night .lyrics-lang-pill.is-static { color: var(--gold); border-color: var(--gold); background: rgba(226, 194, 122, 0.08); }
 .lyrics-reader.is-night .lyrics-night-btn { background: var(--night-2); border-color: #2E3A48; color: var(--gold); }
+
+/* on phones the night page runs edge to edge */
+@media (max-width: 600px) {
+  .lyrics-reader { --reader-pad: var(--gutter); border-radius: 0; }
+}
 
 @media (max-width: 900px) {
   .lyrics-toolbar {

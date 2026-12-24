@@ -89,7 +89,10 @@ export default function LyricsView({ original, english, hindi, originalLabel }: 
               <path d="M15 3 A8 8 0 1 0 21 15 A6.5 6.5 0 0 1 15 3 Z" />
             </svg>
           )}
-          <span className="lyrics-night-label">{night ? 'Day' : 'Night'}</span>
+          <span className="lyrics-night-label" aria-hidden="true">
+            <span className={night ? 'is-off' : undefined}>Night</span>
+            <span className={night ? undefined : 'is-off'}>Day</span>
+          </span>
         </button>
       </div>
 
