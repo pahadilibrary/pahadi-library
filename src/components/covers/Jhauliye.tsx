@@ -290,7 +290,7 @@ export default function JhauliyeCover({ className }: { className?: string }) {
         <path d="M-41 -122.2 L-47 -126" stroke={HER_SKIN} strokeWidth="2.1" strokeLinecap="round" />
       </g>
 
-      <CoverTitle lines={['Jhauliye']} overline="PAHARI" />
+      <CoverTitle lines={['Jhauliye']} overline="MAHASUVI" />
     </svg>
   );
 }

@@ -23,7 +23,7 @@ function getOriginalLang(region: string, language?: string) {
 
 const LANG_CODES: Record<string, string> = {
   Garhwali: 'gbm', Kumaoni: 'kfy', Jaunsari: 'jns', Kashmiri: 'ks', Dogri: 'doi',
-  Kangri: 'xnr', Mandeali: 'mjl', Kinnauri: 'kfk', Nepali: 'ne',
+  Kangri: 'xnr', Mandeali: 'mjl', Kinnauri: 'kfk', Mahasuvi: 'bfz', Nepali: 'ne',
 };
 
 export async function generateMetadata({

@@ -11,6 +11,7 @@ create table if not exists songs (
   title_devanagari text default '',
   region text default '',
   district text default '',
+  language text,  -- language of the original lyrics; blank = guess from region
   occasion text default '',
   contributor_name text default '',
   contributor_village text default '',

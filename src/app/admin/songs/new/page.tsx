@@ -241,11 +241,13 @@ export default function AdminSongForm() {
               />
               <datalist id="song-languages">
                 <option value="Garhwali" />
+                <option value="Jaunpuri Garhwali" />
                 <option value="Kumaoni" />
                 <option value="Jaunsari" />
                 <option value="Rawalti" />
                 <option value="Himachali" />
                 <option value="Kinnauri" />
+                <option value="Mahasuvi" />
                 <option value="Nepali" />
                 <option value="Dogri" />
                 <option value="Ladakhi" />
