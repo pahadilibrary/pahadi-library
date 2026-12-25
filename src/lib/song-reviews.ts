@@ -24,6 +24,13 @@ export const SONG_REVIEWS: Record<string, SongReview> = {
     videoId: 'dcrBkuuRjUw',
     videoTitle: 'Jhauliye, Pahadi to Hindi: full explanation by So Explained',
   },
+  'jumi-jumi-rohru-ri-jaatre': {
+    by: 'Hanish',
+    channel: 'So Explained',
+    channelUrl: 'https://www.youtube.com/@soexplained',
+    videoId: 'nGCqw50QZnI',
+    videoTitle: 'Jumi jumi o Rohru jatre, Pahadi to Hindi: full explanation by So Explained',
+  },
 };
 
 export function reviewFor(slug: string): SongReview | null {
