@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllSongsFromDB, getSongBySlug } from '@/lib/songs-db';
-import { languageOf, regionOf } from '@/lib/regions';
+import { languageOf } from '@/lib/regions';
 import LyricsView from '@/components/LyricsView';
 import SongCard from '@/components/SongCard';
 import SongCover from '@/components/SongCover';
@@ -94,14 +94,9 @@ export default async function SongDetailPage({
   const originalLang = getOriginalLang(song.region, song.language);
   const langCode = LANG_CODES[originalLang] ?? 'hi';
 
-  // Related: same valley first, then the rest of the archive
+  // More songs: the latest additions (the list comes newest first)
   const allSongs = await getAllSongsFromDB();
-  const here = regionOf(song);
-  const others = allSongs.filter((s) => s.slug !== slug);
-  const related = [
-    ...others.filter((s) => here && regionOf(s) === here),
-    ...others.filter((s) => !here || regionOf(s) !== here),
-  ].slice(0, 3);
+  const related = allSongs.filter((s) => s.slug !== slug).slice(0, 3);
 
   const songUrl = `${siteUrl}/songs/${slug}`;
   const facts = [

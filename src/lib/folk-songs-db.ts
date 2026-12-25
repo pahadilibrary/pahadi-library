@@ -7,6 +7,7 @@ export async function getAllFolkSongsFromDB(): Promise<FolkSong[]> {
     .from('folk_songs')
     .select('*')
     .eq('status', 'published')
+    .order('created_at', { ascending: false }) // newest first
     .order('title', { ascending: true });
 
   if (error) {
@@ -36,6 +37,7 @@ export async function getFolkSongsByCategory(category: string): Promise<FolkSong
     .select('*')
     .eq('status', 'published')
     .eq('category', category)
+    .order('created_at', { ascending: false }) // newest first
     .order('title', { ascending: true });
 
   if (error) return [];

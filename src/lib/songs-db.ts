@@ -7,6 +7,7 @@ export async function getAllSongsFromDB(): Promise<Song[]> {
     .from('songs')
     .select('*')
     .eq('status', 'published')
+    .order('created_at', { ascending: false }) // newest first
     .order('title', { ascending: true });
 
   if (error) {
@@ -36,6 +37,7 @@ export async function getFeaturedSongs(): Promise<Song[]> {
     .select('*')
     .eq('status', 'published')
     .eq('featured', true)
+    .order('created_at', { ascending: false }) // newest first
     .order('title', { ascending: true });
 
   if (error) return [];

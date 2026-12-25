@@ -7,14 +7,9 @@ import SongCard from '@/components/SongCard';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
+  // Newest first, so the latest songs added lead the page
   const allSongs = await getAllSongsFromDB();
-
-  const featured = allSongs.filter((s) => s.featured).slice(0, 3);
-  const shown = new Set(featured.map((s) => s.slug));
-  const newest = [...allSongs]
-    .sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))
-    .filter((s) => !shown.has(s.slug))
-    .slice(0, 3);
+  const latest = allSongs.slice(0, 6);
 
   return (
     <>
@@ -71,23 +66,11 @@ export default async function HomePage() {
           </div>
 
           <div className="hf-grid">
-            {(featured.length ? featured : allSongs.slice(0, 3)).map((song, i) => (
-              <SongCard key={song.slug} song={song} index={i} />
+            {latest.map((song, i) => (
+              // Catalogue number: the first song ever added is No. 01, so the newest carries the highest
+              <SongCard key={song.slug} song={song} index={allSongs.length - 1 - i} />
             ))}
           </div>
-
-          {newest.length > 0 && (
-            <>
-              <div className="hf-subhead">
-                <h3>New in the archive</h3>
-              </div>
-              <div className="hf-grid">
-                {newest.map((song) => (
-                  <SongCard key={song.slug} song={song} />
-                ))}
-              </div>
-            </>
-          )}
         </div>
       </section>
 
