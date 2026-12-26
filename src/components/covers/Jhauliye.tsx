@@ -4,10 +4,10 @@ import { COVER as S, CoverTitle } from './shared';
 /**
  * Cover — Jhauliye.
  * High on the old trade road above the Sutlej gorge, the Wangtu bridge far
- * below and the road climbing on toward Leh. A trader, his pony loaded with
- * wool bales and a sack of salt, has asked a girl the way. She points him
- * down to the bridge; he isn't looking where she points. He is looking at
- * her, his hand at the cap he has tilted for her.
+ * below and the road climbing on toward Cina, as Kinnaur was once called.
+ * A trader, his pony loaded with wool bales and a sack of salt, has asked a
+ * girl the way. She points him down to the bridge; he isn't looking where
+ * she points. He is looking at her, his hand at the cap he has tilted for her.
  */
 
 const FAR: Pt[] = [[0, 240], [90, 226], [170, 236], [240, 206], [300, 218], [372, 128], [430, 176], [480, 158], [540, 190], [600, 170]];
@@ -139,7 +139,7 @@ export default function JhauliyeCover({ className }: { className?: string }) {
         <path key={`rt${i}`} d={`M${t.x.toFixed(1)} ${(t.y - t.h).toFixed(1)} L${(t.x + t.h * 0.3).toFixed(1)} ${t.y.toFixed(1)} L${(t.x - t.h * 0.3).toFixed(1)} ${t.y.toFixed(1)} Z`} fill="#4F5D45" />
       ))}
 
-      {/* the road: along the left wall, over the bridge, and on up toward Leh */}
+      {/* the road: along the left wall, over the bridge, and on up toward Cina (Kinnaur) */}
       <path d="M0 214 C60 222 130 240 190 256 S270 288 304 299" fill="none" stroke="#8C7A62" strokeWidth="2" transform="translate(0 2.6)" />
       <path d="M0 214 C60 222 130 240 190 256 S270 288 304 299" fill="none" stroke="#EAE0CA" strokeWidth="3.6" strokeLinecap="round" />
       <path d="M435 299 C460 288 490 270 515 250 S570 214 600 204" fill="none" stroke="#7A6A56" strokeWidth="2" transform="translate(0 2.6)" />
