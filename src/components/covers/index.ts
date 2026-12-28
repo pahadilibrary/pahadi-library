@@ -13,6 +13,7 @@ import RogPuraanuKate from './RogPuraanuKate';
 import SachManaNaMana from './SachManaNaMana';
 import SaeraBasgyal from './SaeraBasgyal';
 import TeriPidaMaDwiAansu from './TeriPidaMaDwiAansu';
+import TenfaCover from './Tenfa';
 
 /**
  * Hand-drawn covers, by song slug. A song not listed here gets an automatic
@@ -33,6 +34,7 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   jhauliye: JhauliyeCover,
   'jumi-jumi-rohru-ri-jaatre': JumiJumiRohru,
   'mama-rauniya': MamaRauniya,
+  tenfa: TenfaCover,
 };
 
 /**
@@ -55,6 +57,7 @@ export const COVER_ACCENTS: Record<string, { color: string; ink?: string }> = {
   jhauliye: { color: '#2E6B47' },
   'jumi-jumi-rohru-ri-jaatre': { color: '#8A3A5C' },
   'mama-rauniya': { color: '#4A4670' },
+  tenfa: { color: '#5B4A8A' },
 };
 
 export const DARK_SEAL = { color: '#0F141B', ink: '#F7F5F0' };

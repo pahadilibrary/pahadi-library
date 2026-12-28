@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
  * Playing it pauses the song's own player; starting the song again puts the
  * review back to its poster, so the two never play over each other.
  */
-export default function ReviewVideo({ videoId, title }: { videoId: string; title: string }) {
+export default function ReviewVideo({ videoId, title, kind = 'review' }: { videoId: string; title: string; kind?: string }) {
   const [on, setOn] = useState(false);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function ReviewVideo({ videoId, title }: { videoId: string; title
           referrerPolicy="strict-origin-when-cross-origin"
         />
       ) : (
-        <button type="button" className="hf-review-poster" onClick={start} aria-label={`Play the review: ${title}`}>
+        <button type="button" className="hf-review-poster" onClick={start} aria-label={`Play the ${kind}: ${title}`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- a YouTube thumbnail, shown as is */}
           <img src={`https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`} alt="" loading="lazy" />
           <span className="hf-review-play" aria-hidden="true">

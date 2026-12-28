@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAllSongsFromDB } from '@/lib/songs-db';
+import { getArchiveSongs } from '@/lib/songs-db';
 import ScrollReveal from '@/components/ScrollReveal';
 import RangeArt from '@/components/RangeArt';
 import SongCard from '@/components/SongCard';
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   // Newest first, so the latest songs added lead the page
-  const allSongs = await getAllSongsFromDB();
+  const allSongs = await getArchiveSongs();
   const latest = allSongs.slice(0, 6);
 
   return (
@@ -77,13 +77,13 @@ export default async function HomePage() {
       {/* Stone — still being gathered */}
       <section className="hf-stone">
         <div className="hf-wrap">
-          <span className="hf-label">Coming soon</span>
+          <span className="hf-label">Growing slowly</span>
           <h2 className="hf-h2" style={{ marginTop: 10 }}>Still being gathered</h2>
           <div className="hf-soon-grid">
             <Link href="/folk-songs" className="hf-soon-card">
-              <span className="hf-hand">soon</span>
+              <span className="hf-hand">just begun</span>
               <h3>Folk Songs</h3>
-              <p>The older songs — the traditions that came before the cassette.</p>
+              <p>The older songs, sung in the villages and passed on by singing them.</p>
             </Link>
             <Link href="/field-notes" className="hf-soon-card">
               <span className="hf-hand">soon</span>

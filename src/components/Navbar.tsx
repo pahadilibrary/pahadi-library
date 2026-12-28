@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 const links: { href: string; label: string; soon?: boolean }[] = [
   { href: '/songs', label: 'Songs' },
   { href: '/folklore', label: 'Folklore' },
-  { href: '/folk-songs', label: 'Folk Songs', soon: true },
+  { href: '/folk-songs', label: 'Folk Songs' },
   { href: '/field-notes', label: 'Field Notes', soon: true },
   { href: '/about', label: 'About' },
   { href: '/contribute', label: 'Contribute' },

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { languageOf } from '@/lib/regions';
+import { songHref } from '@/lib/folk';
 import SongCover from './SongCover';
 
 export interface SongCardData {
@@ -22,7 +23,7 @@ export interface SongCardData {
 export default function SongCard({ song, index }: { song: SongCardData; index?: number }) {
   const lang = languageOf(song);
   const number = typeof index === 'number' ? `No. ${String(index + 1).padStart(2, '0')} · ` : '';
-  const href = `/songs/${song.slug}`;
+  const href = songHref(song.slug);
   const title = song.title.trim();
 
   return (

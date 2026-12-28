@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllSongsFromDB } from '@/lib/songs-db';
 import { DEITIES } from '@/lib/folklore';
+import { songHref } from '@/lib/folk';
 
 const siteUrl = 'https://himalayafolk.com';
 
@@ -11,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
     { url: `${siteUrl}/songs`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${siteUrl}/folklore`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${siteUrl}/folk-songs`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${siteUrl}/folk-songs`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${siteUrl}/field-notes`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/contribute`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
@@ -20,7 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const songs = await getAllSongsFromDB();
 
   const songPages: MetadataRoute.Sitemap = songs.map((song) => ({
-    url: `${siteUrl}/songs/${song.slug}`,
+    url: `${siteUrl}${songHref(song.slug)}`,
     lastModified: new Date(song.updated_at || song.created_at),
     changeFrequency: 'monthly' as const,
     priority: 0.8,

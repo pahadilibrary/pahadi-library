@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
-import { getAllSongsFromDB, getRegionsFromDB, getOccasionsFromDB } from '@/lib/songs-db';
+import { getArchiveSongs, getRegionsFromDB, getOccasionsFromDB } from '@/lib/songs-db';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const [songs, regions, occasions] = await Promise.all([
-    getAllSongsFromDB(),
+    getArchiveSongs(),
     getRegionsFromDB(),
     getOccasionsFromDB(),
   ]);

@@ -1140,6 +1140,14 @@ body {
   font-size: 17px;
   color: var(--ink);
 }
+.hf-song-facts dd a {
+  color: var(--deodar);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 74, 59, 0.35);
+  text-underline-offset: 3px;
+}
+.hf-song-facts dd a:hover { text-decoration-color: var(--deodar); }
 
 .hf-audio { margin-top: 8px; width: 100%; max-width: 420px; }
 
@@ -2037,4 +2045,675 @@ body.hf-has-player { padding-bottom: 280px; }
 
 @media (max-width: 600px) {
   .lore-reader { --reader-pad: var(--gutter); border-radius: 0; }
+}
+
+/* ==========================================================
+   FOLK SONGS — each song a record on the shelf
+   ========================================================== */
+
+.folk-shelf { padding-top: 80px; }
+
+.folk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.folk-rec {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: 0 0 72px;
+}
+.folk-rec + .folk-rec { padding-top: 72px; border-top: 1px solid var(--wool-rule); }
+
+.folk-rec-cover { position: relative; }
+.folk-rec-cover .hf-card-mat {
+  display: block;
+  transform: rotate(-1.4deg);
+}
+.folk-rec:nth-child(even) .folk-rec-cover .hf-card-mat { transform: rotate(1.2deg); }
+.folk-rec-cover .hf-card-mat:hover {
+  transform: rotate(-0.4deg) translateY(-4px);
+  box-shadow: 0 1px 0 rgba(30, 34, 38, 0.04), 0 26px 40px -22px rgba(30, 34, 38, 0.45);
+}
+.folk-rec-from {
+  position: absolute;
+  right: -6px;
+  bottom: -40px;
+  margin: 0;
+  font-size: 26px;
+  color: var(--slate-blue);
+  transform: rotate(-3deg);
+}
+
+.folk-rec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+}
+.folk-rec-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.folk-rec-title a { color: var(--ink); text-decoration: none; }
+.folk-rec-title a:hover { color: var(--deodar); }
+.folk-rec-singer {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+.folk-rec-excerpt {
+  margin: 10px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.folk-rec-credit {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--wool-rule);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.folk-rec-credit a { color: var(--deodar); font-weight: 600; text-underline-offset: 3px; }
+.folk-rec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.folk-invite { padding-top: 40px; }
+
+@media (max-width: 760px) {
+  .folk-shelf { padding-top: 56px; }
+  .folk-rec { grid-template-columns: minmax(0, 1fr); gap: 54px; padding-bottom: 56px; }
+  .folk-rec + .folk-rec { padding-top: 56px; }
+  .folk-rec-cover { max-width: 420px; }
+}
+
+/* ==========================================================
+   FOLK SONG STORYBOOK — each folk song a small book: the
+   opening page, a thank-you, contents, chapters, the verses
+   with notes in the margin, plates, and a colophon
+   ========================================================== */
+
+.fs-book {
+  --fs-measure: 680px;
+  --fs-vcols: 40px minmax(0, 1fr) minmax(0, 1fr) 250px;
+}
+
+/* links inside the book's text */
+.fs-byline a,
+.fs-verses-credit a,
+.fs-recording-cap a,
+.fs-colophon-list a {
+  color: var(--deodar);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 74, 59, 0.35);
+  text-underline-offset: 3px;
+}
+.fs-byline a:hover,
+.fs-verses-credit a:hover,
+.fs-recording-cap a:hover,
+.fs-colophon-list a:hover { text-decoration-color: var(--deodar); }
+
+/* ---------- the opening page ---------- */
+.fs-open {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 0 clamp(56px, 7vw, 96px);
+}
+.fs-open > .hf-wrap { position: relative; z-index: 1; }
+/* the blurred cover fades fully into the page before the hero ends */
+.fs-open .hf-song-backdrop::after {
+  background: linear-gradient(180deg, rgba(241,242,238,0.55) 0%, rgba(241,242,238,0.78) 55%, var(--fog) 86%);
+}
+
+/* the folio line: like the running head of a magazine */
+.fs-folio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  min-height: 46px;
+  background:
+    linear-gradient(rgba(30, 34, 38, 0.2), rgba(30, 34, 38, 0.2)) top / 100% 1px no-repeat content-box,
+    linear-gradient(rgba(30, 34, 38, 0.2), rgba(30, 34, 38, 0.2)) bottom / 100% 1px no-repeat content-box;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fs-folio-back { color: var(--deodar); text-decoration: none; }
+.fs-folio-back:hover { color: var(--ink); }
+.fs-folio-issue { color: var(--ink); }
+
+.fs-open-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  margin-top: clamp(36px, 5vw, 64px);
+}
+.fs-open-cover { width: 100%; max-width: 460px; justify-self: end; }
+.fs-open-cover .hf-card-mat { transform: rotate(-1.6deg); }
+.fs-open-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 560px;
+}
+.fs-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(76px, 11vw, 150px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.fs-dek {
+  margin: 4px 0 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 25px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.fs-byline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: stretch;
+  margin: 4px 0 2px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(30, 34, 38, 0.16);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.fs-byline strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- with thanks: a bookplate ---------- */
+.fs-thanks { margin-top: clamp(4px, 2vw, 20px); }
+.fs-thanks-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 42px clamp(24px, 5vw, 60px) 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  background: var(--wool-card);
+  border: 1px solid var(--wool-rule);
+  outline: 1px solid var(--wool-rule);
+  outline-offset: -11px;
+  box-shadow: 0 22px 44px -32px rgba(30, 34, 38, 0.55);
+}
+.fs-thanks-hand { margin: 0; font-size: 28px; color: var(--slate-blue); transform: rotate(-2deg); }
+.fs-thanks-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(42px, 5vw, 60px);
+  line-height: 1;
+  color: var(--ink);
+}
+.fs-thanks-text {
+  max-width: 600px;
+  margin: 4px 0 10px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ---------- contents ---------- */
+.fs-contents { max-width: 760px; margin-top: clamp(64px, 8vw, 100px); }
+.fs-contents h2 { margin: 0 0 14px; }
+.fs-contents ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.fs-contents li { border-bottom: 1px solid var(--rule); }
+.fs-contents a {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 2px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fs-contents a::after {
+  content: '→';
+  font-family: var(--font-ui);
+  color: var(--ink-faint);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.fs-contents a:hover .fs-contents-title { color: var(--deodar); }
+.fs-contents a:hover::after { transform: translateX(3px); color: var(--deodar); }
+.fs-contents-no { font-family: var(--font-display); font-size: 22px; color: var(--deodar); }
+.fs-contents-title { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.15; transition: color 0.2s ease; }
+
+/* ---------- chapters ---------- */
+.fs-chapter { padding-top: clamp(84px, 10vw, 130px); scroll-margin-top: 12px; }
+.fs-chapter-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 820px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+.fs-sprig { width: 120px; height: 24px; color: var(--deodar); }
+.fs-chapter-no {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.fs-chapter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(42px, 5.4vw, 68px);
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.fs-prose { max-width: var(--fs-measure); margin: 0 auto; }
+.fs-prose p {
+  margin: 0 0 1.1em;
+  font-family: var(--font-body);
+  font-size: clamp(19px, 1.7vw, 21px);
+  line-height: 1.78;
+  color: var(--ink);
+}
+.fs-prose p:last-child { margin-bottom: 0; }
+.fs-prose.has-dropcap > p:first-child::first-letter {
+  float: left;
+  margin-top: 0.06em;
+  padding: 0 0.1em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.65em;
+  line-height: 0.86;
+  color: var(--deodar);
+}
+
+/* a line from the song, set large */
+.fs-quote { max-width: 820px; margin: 56px auto 0; padding: 0; text-align: center; }
+.fs-quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(40px, 5.2vw, 66px);
+  line-height: 1.08;
+  color: var(--slate-blue);
+}
+.fs-quote cite {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* the drawing of where the flock went */
+.fs-figure { max-width: 840px; margin: 52px auto 0; }
+.fs-figure-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #EAEFEE 0%, #F6F4EE 100%);
+  box-shadow: 0 22px 40px -32px rgba(30, 34, 38, 0.6);
+}
+.fs-figure-cap { margin-top: 12px; text-align: center; font-family: var(--font-hand); font-size: 23px; color: var(--slate-blue); }
+.fs-fig-place { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: 0.18em; fill: var(--ink); }
+.fs-fig-hand { font-family: var(--font-hand); font-size: 21px; fill: var(--slate-blue); }
+.fs-fig-arrow--up { color: var(--deodar); }
+.fs-fig-arrow--up .fs-fig-hand { fill: var(--deodar); }
+.fs-fig-arrow--down { color: #F7F5EE; }
+.fs-fig-arrow--down .fs-fig-hand { fill: #F7F5EE; }
+
+/* ---------- the song, verse by verse: a page of its own ---------- */
+.fs-chapter--song {
+  margin-top: clamp(84px, 10vw, 130px);
+  padding: clamp(64px, 8vw, 100px) 0;
+  background: var(--wool-card);
+  border-block: 1px solid var(--wool-rule);
+}
+.fs-chapter--song + .fs-chapter { padding-top: clamp(84px, 10vw, 120px); }
+.fs-listen-along { display: flex; justify-content: center; margin: 40px auto 0; }
+
+.fs-verses { max-width: 1100px; margin: 44px auto 0; }
+.fs-verses-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: var(--fs-vcols);
+  gap: 0 32px;
+  align-items: center;
+  min-height: 56px;
+  background: var(--wool-card);
+  border-bottom: 1px solid var(--wool-rule);
+}
+.fs-verses-bar > :first-child { grid-column: 2; }
+.fs-verses-col {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.fs-verses-switch {
+  justify-self: start;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--wool);
+}
+.fs-verses-btn {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fs-verses-btn:hover { color: var(--ink); }
+.fs-verses-btn.is-active { background: var(--ink); color: var(--snow); }
+.fs-verses-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.fs-verse-list { list-style: none; margin: 0; padding: 0; }
+.fs-verse {
+  display: grid;
+  grid-template-columns: var(--fs-vcols);
+  gap: 0 32px;
+  align-items: start;
+  padding: 22px 0;
+  border-bottom: 1px dashed rgba(30, 34, 38, 0.13);
+  scroll-margin-top: 70px;
+}
+.fs-verse:last-child { border-bottom: 0; }
+.fs-verse-no {
+  padding-top: 2px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+.fs-verse-orig,
+.fs-verse-trans { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.fs-verse-orig {
+  font-family: var(--font-devanagari);
+  font-size: clamp(19px, 1.7vw, 21px);
+  line-height: 1.85;
+  color: var(--ink);
+}
+.fs-verse-trans {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+.fs-verse-trans.is-deva { font-family: var(--font-devanagari); font-style: normal; line-height: 1.85; }
+
+/* notes in the margin */
+.fs-verse-note {
+  display: block;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid rgba(226, 194, 122, 0.9);
+}
+.fs-verse-thumb {
+  float: right;
+  width: 64px;
+  height: 64px;
+  margin: 0 0 6px 12px;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  object-fit: cover;
+  box-shadow: 0 8px 18px -10px rgba(30, 34, 38, 0.6);
+}
+.fs-verse-term {
+  display: block;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 27px;
+  line-height: 1;
+  color: var(--deodar);
+}
+.fs-verse-sci { display: block; margin-top: 5px; font-family: var(--font-body); font-size: 15.5px; color: var(--ink); }
+.fs-verse-text {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.fs-verse-more {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deodar);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(46, 74, 59, 0.35);
+}
+.fs-verse-more:hover { border-bottom-color: var(--deodar); }
+
+.fs-verses-credit {
+  max-width: 1100px;
+  margin: 26px auto 0;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+
+/* ---------- plates ---------- */
+.fs-plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  gap: clamp(40px, 6vw, 84px);
+  margin-top: 54px;
+}
+.fs-plate { margin: 0; scroll-margin-top: 24px; }
+.fs-plate-frame {
+  padding: 14px;
+  background: #FBF8F1;
+  border: 1px solid #E1D9C8;
+  box-shadow: 0 1px 0 rgba(30, 34, 38, 0.04), 0 28px 44px -30px rgba(30, 34, 38, 0.55);
+  transform: rotate(-1deg);
+}
+.fs-plate:nth-child(even) .fs-plate-frame { transform: rotate(1deg); }
+.fs-plate-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.fs-plate-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 28px;
+  text-align: center;
+}
+.fs-plate-no {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.fs-plate-name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 50px);
+  line-height: 1;
+  color: var(--ink);
+}
+.fs-plate-sci { font-family: var(--font-body); font-size: 20px; color: var(--deodar); }
+.fs-plate-insong { font-family: var(--font-hand); font-size: 23px; color: var(--slate-blue); }
+.fs-plate-note {
+  max-width: 360px;
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.fs-plate-credit {
+  max-width: 380px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-faint);
+}
+.fs-plate-credit a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+.fs-plate-credit a:hover { color: var(--deodar); }
+
+/* ---------- the recording ---------- */
+.fs-recording { max-width: 860px; margin: 0 auto; }
+.fs-recording-cap {
+  margin: 16px 0 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- the colophon ---------- */
+.fs-colophon { margin-top: clamp(84px, 10vw, 130px); }
+.fs-colophon-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 46px clamp(24px, 5vw, 60px) 44px;
+  text-align: center;
+  background: var(--wool-card);
+  border: 1px solid var(--wool-rule);
+  outline: 1px solid var(--wool-rule);
+  outline-offset: -11px;
+}
+.fs-colophon-hand { margin: 0; font-size: 26px; color: var(--slate-blue); transform: rotate(-2deg); }
+.fs-colophon-title {
+  margin: 6px 0 24px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(42px, 5vw, 58px);
+  line-height: 1;
+  color: var(--ink);
+}
+.fs-colophon-list { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+.fs-colophon-list div { display: flex; flex-direction: column; gap: 2px; }
+.fs-colophon-list dt {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.fs-colophon-list dd { margin: 0; font-family: var(--font-body); font-size: 18px; line-height: 1.5; color: var(--ink); }
+.fs-colophon-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+/* ---------- turn the page ---------- */
+.fs-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: clamp(72px, 9vw, 110px);
+  padding-bottom: clamp(72px, 9vw, 110px);
+  text-align: center;
+}
+.fs-next-hand { margin: 0; font-size: 26px; color: var(--slate-blue); }
+.fs-next-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1;
+  color: var(--ink);
+}
+.fs-next-title a { color: var(--ink); text-decoration: none; }
+.fs-next-title a:hover { color: var(--deodar); }
+.fs-next-text { margin: 4px 0 12px; font-family: var(--font-body); font-size: 18px; line-height: 1.6; color: var(--ink-soft); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1000px) {
+  .fs-book { --fs-vcols: 32px minmax(0, 1fr) minmax(0, 1fr); }
+  .fs-verses-col--notes { display: none; }
+  .fs-verse-note { grid-column: 2 / -1; margin-top: 16px; max-width: 520px; }
+}
+
+@media (max-width: 860px) {
+  .fs-open-grid { grid-template-columns: minmax(0, 1fr); }
+  .fs-open-cover { justify-self: center; max-width: 340px; }
+  .fs-open-text { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .fs-plates { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .fs-plate { width: 100%; max-width: 400px; }
+}
+
+@media (max-width: 700px) {
+  .fs-book { --fs-vcols: 24px minmax(0, 1fr); }
+  .fs-folio { justify-content: center; text-align: center; }
+  .fs-folio-lang { display: none; }
+  .fs-verses-bar { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; }
+  .fs-verses-bar > :first-child { grid-column: auto; }
+  .fs-verse { gap: 0 14px; }
+  .fs-verse-no { font-size: 16px; }
+  .fs-verse-trans { grid-column: 2; margin-top: 8px; }
+  .fs-verse-note { grid-column: 2; }
+  .fs-thanks-card, .fs-colophon-card { outline-offset: -8px; }
+}
+
+/* on a phone the drawing is small: keep the two place names, large, and let the caption say the rest */
+@media (max-width: 700px) {
+  .fs-fig-hand { display: none; }
+  .fs-fig-place { font-size: 27px; letter-spacing: 0.12em; }
 }
