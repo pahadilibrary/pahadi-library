@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllSongsFromDB } from '@/lib/songs-db';
+import { DEITIES } from '@/lib/folklore';
 
 const siteUrl = 'https://himalayafolk.com';
 
@@ -9,6 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: siteUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
     { url: `${siteUrl}/songs`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${siteUrl}/folklore`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${siteUrl}/folk-songs`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/field-notes`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${siteUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
@@ -24,5 +26,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...songPages];
+  const deityPages: MetadataRoute.Sitemap = DEITIES.map((d) => ({
+    url: `${siteUrl}/folklore/${d.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...songPages, ...deityPages];
 }

@@ -74,6 +74,7 @@ export default function Footer() {
 
         <nav aria-label="Footer" className="hf-night-links">
           <Link href="/songs">Songs</Link>
+          <Link href="/folklore">Folklore</Link>
           <Link href="/folk-songs">Folk Songs</Link>
           <Link href="/field-notes">Field Notes</Link>
           <Link href="/about">About</Link>

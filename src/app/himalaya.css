@@ -1735,3 +1735,306 @@ body.hf-has-player { padding-bottom: 280px; }
   .hf-player-text strong { font-size: 19px; }
   body.hf-has-player { padding-bottom: 300px; }
 }
+
+/* ==========================================================
+   FOLKLORE — the devtas, under the temple's golden eaves
+   ========================================================== */
+
+:root {
+  /* the carved wooden fringe that hangs from a Pahadi temple's eaves */
+  --jhalar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='36' viewBox='0 0 22 36'%3E%3Crect width='22' height='6' fill='%235A4330'/%3E%3Crect y='6' width='22' height='2.4' fill='%23C9A24E'/%3E%3Cpath d='M11 8.4V15' stroke='%23C9A24E' stroke-width='1.4'/%3E%3Ccircle cx='11' cy='16.8' r='2.4' fill='%23D8B35E'/%3E%3Cpath d='M8 19.6H14L13.2 26Q11 29.4 8.8 26Z' fill='%23B38A3C'/%3E%3Ccircle cx='11' cy='31' r='1.5' fill='%23E2C27A'/%3E%3C/svg%3E");
+}
+
+.lore-eave {
+  position: relative;
+  z-index: 3;
+  height: 36px;
+  background: var(--jhalar) repeat-x;
+}
+
+/* ---------- The Folklore page ---------- */
+
+.lore-index { padding-top: 20px; padding-bottom: 20px; }
+
+.lore-invite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-top: 100px;
+  padding-bottom: 20px;
+}
+.lore-invite .hf-hand { margin: 0; font-size: 28px; color: var(--deodar); transform: rotate(-2deg); }
+.lore-invite .hf-h2 { margin: 0 0 10px; }
+
+/* ---------- A deity's page ---------- */
+
+.lore-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  max-height: 72vh;
+  min-height: 260px;
+  overflow: hidden;
+  background: #2B2D4C;
+}
+.lore-banner .lore-eave { position: absolute; top: 0; left: 0; right: 0; }
+.lore-banner-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.lore-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: clamp(34px, 5vw, 60px);
+}
+
+.lore-back {
+  margin-bottom: 8px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+.lore-back:hover { color: var(--deodar); }
+
+.lore-facts { max-width: 760px; }
+
+.lore-intro {
+  max-width: 720px;
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.lore-note {
+  max-width: 720px;
+  margin: 6px 0 0;
+  padding: 14px 22px 16px;
+  border: 1px dashed #BFC6C0;
+  border-radius: 10px;
+  background: var(--fog-card);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.lore-note .hf-hand { display: block; font-size: 24px; color: var(--deodar); }
+.lore-note a { color: var(--deodar); }
+
+/* the temple, as photographs, pinned up like prints */
+.lore-photos { padding-top: 70px; }
+.lore-photos .hf-label { display: block; margin: 0 0 22px; }
+.lore-photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+.lore-photo {
+  margin: 0;
+  padding: 12px 12px 8px;
+  background: var(--wool-card);
+  border: 1px solid var(--wool-rule);
+  box-shadow: 0 1px 0 rgba(30, 34, 38, 0.04), 0 14px 30px -18px rgba(30, 34, 38, 0.35);
+}
+.lore-photo:nth-child(1) { transform: rotate(-1.2deg); }
+.lore-photo:nth-child(2) { transform: rotate(0.7deg) translateY(10px); }
+.lore-photo:nth-child(3) { transform: rotate(-0.4deg); }
+.lore-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.lore-photo figcaption {
+  padding-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--ink-soft);
+}
+
+/* ---------- The story, day or night ---------- */
+
+.lore-reader {
+  --reader-pad: calc(var(--gutter) * 0.75);
+  margin: calc(80px - var(--reader-pad)) calc(var(--reader-pad) * -1) 0;
+  padding: var(--reader-pad);
+  border-radius: 22px;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.lore-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 0;
+  background: var(--fog);
+  transition: background 0.35s ease;
+}
+.lore-lang { display: flex; align-items: center; gap: 6px; }
+.lore-lang-label {
+  margin-right: 4px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.lore-story-head { padding-top: 18px; }
+.lore-story-title {
+  max-width: 920px;
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.6vw, 58px);
+  line-height: 1.02;
+  color: var(--ink);
+}
+.lore-story-note {
+  max-width: 720px;
+  margin: 18px 0 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.lore-version { padding-top: 60px; }
+.lore-version + .lore-version { margin-top: 50px; border-top: 1px solid var(--rule); }
+.lore-version-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 36px;
+}
+.lore-bell { color: #B8892F; margin-bottom: 10px; }
+.lore-version-lang {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 3.8vw, 44px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+.lore-version-key { color: var(--ink-faint); }
+.lore-version-meta {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.lore-cols-head,
+.lore-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 40px;
+}
+.lore-cols-head {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.lore-cols-head span {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--deodar);
+}
+.lore-col-trans { padding-left: 40px; }
+.lore-row { margin-bottom: 26px; }
+.lore-orig {
+  margin: 0;
+  font-family: var(--font-devanagari);
+  font-size: 19px;
+  line-height: 1.95;
+  color: var(--ink);
+}
+.lore-trans {
+  margin: 0;
+  padding-left: 40px;
+  border-left: 1px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.lore-trans.is-deva { font-family: var(--font-devanagari); line-height: 1.95; }
+
+/* night reading: colours only, nothing moves */
+.lore-reader.is-night { background: var(--night); box-shadow: 0 30px 60px -40px rgba(15, 20, 27, 0.9); }
+.lore-reader.is-night .lore-toolbar { background: var(--night); }
+.lore-reader.is-night .hf-label,
+.lore-reader.is-night .lore-cols-head span { color: var(--gold); }
+.lore-reader.is-night .lore-story-title,
+.lore-reader.is-night .lore-version-lang,
+.lore-reader.is-night .lore-orig,
+.lore-reader.is-night .lore-trans { color: #EEF1F3; }
+.lore-reader.is-night .lore-story-note,
+.lore-reader.is-night .lore-version-meta { color: var(--night-text); }
+.lore-reader.is-night .lore-version-key,
+.lore-reader.is-night .lore-lang-label { color: var(--night-faint); }
+.lore-reader.is-night .lore-bell { color: var(--gold); }
+.lore-reader.is-night .lore-cols-head,
+.lore-reader.is-night .lore-trans,
+.lore-reader.is-night .lore-version + .lore-version { border-color: var(--night-rule); }
+.lore-reader.is-night .lyrics-lang-pill { border-color: #2E3A48; color: var(--night-text); }
+.lore-reader.is-night .lyrics-lang-pill.is-active { background: var(--gold); border-color: var(--gold); color: #10151C; }
+.lore-reader.is-night .lyrics-night-btn { background: var(--night-2); border-color: #2E3A48; color: var(--gold); }
+.lore-reader.is-night .lyrics-tabbar { border-color: #2E3A48; }
+.lore-reader.is-night .lyrics-tab { color: var(--night-text); }
+.lore-reader.is-night .lyrics-tab.is-active { background: var(--gold); color: #10151C; }
+
+@media (max-width: 900px) {
+  .lore-toolbar { justify-content: space-between; }
+  .lore-lang-label { display: none; }
+  .lore-reader.is-original .lore-lang { display: none; }
+  .lore-cols-head,
+  .lore-row { grid-template-columns: minmax(0, 1fr); }
+  .lore-col-trans,
+  .lore-trans { padding-left: 0; border-left: 0; }
+  .lore-reader.is-original .lore-trans,
+  .lore-reader.is-original .lore-col-trans,
+  .lore-reader.is-translation .lore-orig,
+  .lore-reader.is-translation .lore-col-orig { display: none; }
+}
+
+@media (max-width: 720px) {
+  .lore-banner { aspect-ratio: 4 / 3; min-height: 0; }
+  .lore-photos { padding-top: 54px; }
+  .lore-photo-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 18px;
+    scrollbar-width: none;
+  }
+  .lore-photo-row::-webkit-scrollbar { display: none; }
+  .lore-photo { flex: 0 0 72%; scroll-snap-align: center; }
+  .lore-photo:nth-child(n) { transform: none; }
+  .lore-version { padding-top: 48px; }
+}
+
+@media (max-width: 600px) {
+  .lore-reader { --reader-pad: var(--gutter); border-radius: 0; }
+}
