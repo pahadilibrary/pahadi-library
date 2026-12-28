@@ -8,6 +8,7 @@ import JumiJumiRohru from './JumiJumiRohru';
 import KabhiSilaPakhon from './KabhiSilaPakhon';
 import LayunChoBhaagChaati from './LayunChoBhaagChaati';
 import MamaRauniya from './MamaRauniya';
+import ManaikiPeerh from './ManaikiPeerh';
 import NayuNayuByoCh from './NayuNayuByoCh';
 import RogPuraanuKate from './RogPuraanuKate';
 import SachManaNaMana from './SachManaNaMana';
@@ -35,6 +36,7 @@ export const CUSTOM_COVERS: Record<string, ComponentType<{ className?: string }>
   'jumi-jumi-rohru-ri-jaatre': JumiJumiRohru,
   'mama-rauniya': MamaRauniya,
   tenfa: TenfaCover,
+  'manaiki-peerh': ManaikiPeerh,
 };
 
 /**
@@ -58,6 +60,7 @@ export const COVER_ACCENTS: Record<string, { color: string; ink?: string }> = {
   'jumi-jumi-rohru-ri-jaatre': { color: '#8A3A5C' },
   'mama-rauniya': { color: '#4A4670' },
   tenfa: { color: '#5B4A8A' },
+  'manaiki-peerh': { color: '#4F604A' },
 };
 
 export const DARK_SEAL = { color: '#0F141B', ink: '#F7F5F0' };
