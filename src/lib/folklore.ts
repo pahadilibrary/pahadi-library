@@ -34,6 +34,35 @@ export interface TemplePhoto {
   caption: string;
 }
 
+/** The light a chapter of the story is told in: the page darkens and brightens with the story */
+export type TaleMood = 'day' | 'night' | 'lamp' | 'deep' | 'dawn';
+
+export interface TaleChapter {
+  id: string;
+  title: string;
+  mood: TaleMood;
+  /** Key of the chapter's picture, in the deity's tale art */
+  art: string;
+  /** A line under the picture */
+  caption?: string;
+  /** A line from the story, set large at the top of the chapter */
+  quote?: string;
+  paragraphs: string[];
+  /** For a wide chapter: paragraphs set under the picture */
+  after?: string[];
+  /** The picture runs the full width, between the paragraphs */
+  wide?: boolean;
+  /** Eyes in the dark around the chapter */
+  lurk?: boolean;
+}
+
+/** The story retold in pictures: short chapters, the picture beside each */
+export interface Tale {
+  title: string;
+  dek: string;
+  chapters: TaleChapter[];
+}
+
 export interface Deity {
   slug: string;
   name: string;
@@ -44,6 +73,7 @@ export interface Deity {
   facts: { label: string; value: string }[];
   photos: TemplePhoto[];
   stories: FolkStory[];
+  tale?: Tale;
 }
 
 export const DEITIES: Deity[] = [
@@ -54,7 +84,7 @@ export const DEITIES: Deity[] = [
     summary:
       'The god of justice of Naitwar, in the Yamuna Valley, and the story of the Brahmin who went up the ridge in a boy’s place.',
     intro:
-      'Pokhu Veer is worshipped at the ancient Pokhu Devta Temple in Naitwar village, in Uttarkashi district, Uttarakhand, and is revered as the god of justice. Nobody is allowed to see the deity.',
+      'Pokhu Veer is worshipped at the ancient Pokhu Devta Temple in Naitwar village, in Uttarkashi district, Uttarakhand, and is revered as the god of justice. He shows his face to no one: nobody is allowed to see him, not even his priest.',
     facts: [
       { label: 'Valley', value: 'Yamuna Valley' },
       { label: 'Temple', value: 'Naitwar, Uttarkashi' },
@@ -83,6 +113,81 @@ export const DEITIES: Deity[] = [
         caption: 'The temple at Naitwar',
       },
     ],
+    tale: {
+      title: 'The demon, the guest, and the god nobody sees',
+      dek: 'A demon who took a life from every house in turn, a guest who went up the ridge in a boy’s place, and the god of justice whose face no one is allowed to see.',
+      chapters: [
+        {
+          id: 'the-demon',
+          title: 'The demon of the ridge',
+          mood: 'night',
+          art: 'ridge',
+          caption: 'Up on the ridge, something waits',
+          lurk: true,
+          paragraphs: [
+            'Long ago, the story goes, Pokhu Veer was a demon, and he took human sacrifice.',
+            'The villages took turns. On the day it was a family’s turn, they had to give one person from their own household.',
+          ],
+        },
+        {
+          id: 'the-guest',
+          title: 'Whose turn it was',
+          mood: 'lamp',
+          art: 'sorrow',
+          caption: 'The house whose turn it was',
+          paragraphs: [
+            'Once, a Brahmin from Gundiyat village, near Purola, went to Naitwar to visit his relatives. The house he stayed in was the one whose turn it was.',
+            'He found the whole family in sorrow. The mother of the son who was to be given sat weeping.',
+            'He asked what had happened. At first they would not say. When he pressed them, they told him.',
+          ],
+        },
+        {
+          id: 'the-seeds',
+          title: 'A handful of mustard seed',
+          mood: 'lamp',
+          art: 'seeds',
+          caption: 'Mustard seed, and nothing else',
+          quote: '“I will go in your son’s place.”',
+          paragraphs: [
+            'That is what the Brahmin said.',
+            'And he set off up the ridge, taking mustard seeds in his hand.',
+          ],
+        },
+        {
+          id: 'the-ridge',
+          title: 'On the ridge',
+          mood: 'deep',
+          art: 'binding',
+          wide: true,
+          lurk: true,
+          paragraphs: ['When he reached the top of the ridge, Pokhu Veer came at him from the mountain across.'],
+          after: ['But the Brahmin bound him there, with his tantra.'],
+        },
+        {
+          id: 'the-promise',
+          title: 'Two promises',
+          mood: 'dawn',
+          art: 'promise',
+          caption: 'Bound, at first light',
+          paragraphs: [
+            'He made Pokhu Veer promise that from then on he would never take a human sacrifice.',
+            'And in return, the Brahmin gave Pokhu Veer his word: in the times to come, those who do wrong, them he could take.',
+          ],
+        },
+        {
+          id: 'the-god',
+          title: 'The god nobody sees',
+          mood: 'day',
+          art: 'temple',
+          caption: 'The door at Naitwar',
+          paragraphs: [
+            'Today Pokhu Veer is worshipped at the old Pokhu Devta Temple in Naitwar, and revered as the god of justice.',
+            'He shows his face to no one. Nobody is allowed to see him, not even his priest.',
+            'So his face is nowhere on this page. We have drawn the story, but never him: in these pictures he is only a storm, and eyes in the dark.',
+          ],
+        },
+      ],
+    },
     stories: [
       {
         toldIn: 'Qwadi gaun, Mugarsanti patti, and Gadugaad patti',

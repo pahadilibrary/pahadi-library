@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { DEITIES, getDeity, languagesOf } from '@/lib/folklore';
 import { DEITY_ART } from '@/components/folklore';
 import FolkloreReader from '@/components/folklore/FolkloreReader';
+import DeityTale from '@/components/folklore/DeityTale';
 import { jsonLd as safeJsonLd } from '@/lib/validate';
 
 const siteUrl = 'https://himalayafolk.com';
@@ -104,6 +105,8 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
         </p>
       </header>
 
+      <DeityTale deity={deity} readHref="#as-told" />
+
       {deity.photos.length ? (
         <section className="hf-wrap lore-photos" aria-labelledby="lore-photos-heading">
           <h2 id="lore-photos-heading" className="hf-label">The temple</h2>
@@ -118,7 +121,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
         </section>
       ) : null}
 
-      <div className="hf-wrap">
+      <div className="hf-wrap lore-as-told" id="as-told">
         <FolkloreReader stories={deity.stories} />
       </div>
 
