@@ -289,7 +289,7 @@ export default function PokhuVeerPoster({ className, title = true }: { className
       <circle cx={APEX[0]} cy={APEX[1] - 30} r="4" fill={GOLD_LIGHT} />
 
 
-      <CoverTitle lines={['Pokhu Veer']} overline="YAMUNA VALLEY" color="#1E2A30" overlineColor="#3D586B" />
+      <CoverTitle lines={['Pokhu Veer']} overline="RAWAIN REGION" color="#1E2A30" overlineColor="#3D586B" />
     </svg>
   );
 }

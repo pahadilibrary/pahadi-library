@@ -52,6 +52,7 @@
   --font-ui: var(--nf-ui), system-ui, -apple-system, sans-serif;
   --font-hand: var(--nf-hand), cursive;
   --font-devanagari: var(--nf-devanagari), 'Noto Serif Devanagari', serif;
+  --font-wide: var(--nf-wide), 'Arial Black', sans-serif;
 
   /* Legacy font aliases */
   --font-heading: var(--font-display);

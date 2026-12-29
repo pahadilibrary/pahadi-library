@@ -57,7 +57,7 @@ export default function FolklorePage() {
                   </Link>
                 </div>
                 <Link href={href} className="hf-card-body">
-                  <span className="hf-card-no">{d.valley}</span>
+                  <span className="hf-card-no">{d.region}</span>
                   <h2 className="hf-card-title">{d.name}</h2>
                   <p className="hf-card-artist">Told in {languagesOf(d).join(' and ')}</p>
                   <span className="hf-card-more">Read the story →</span>

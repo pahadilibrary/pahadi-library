@@ -58,11 +58,3 @@ export function Eyes({
   );
 }
 
-/** A small loose pair, for the dark margins around a chapter */
-export function LurkingEyes({ delay = 0 }: { delay?: number }) {
-  return (
-    <svg viewBox="-46 -24 92 48" aria-hidden="true">
-      <Eyes x={0} y={0} w={10} delay={delay} uid="lurk" />
-    </svg>
-  );
-}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Instrument_Serif, Newsreader, Bricolage_Grotesque, Caveat, Tiro_Devanagari_Hindi } from 'next/font/google';
+import { Instrument_Serif, Newsreader, Bricolage_Grotesque, Caveat, Tiro_Devanagari_Hindi, Archivo } from 'next/font/google';
 import './globals.css';
 import './himalaya.css';
 import LayoutShell from '@/components/LayoutShell';
@@ -36,6 +36,14 @@ const bricolage = Bricolage_Grotesque({
 const caveat = Caveat({
   subsets: ['latin'],
   variable: '--nf-hand',
+  display: 'swap',
+});
+
+// Wide — the very large, heavy titles of the folklore stories
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--nf-wide',
   display: 'swap',
 });
 
@@ -146,7 +154,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} ${newsreader.variable} ${bricolage.variable} ${caveat.variable} ${tiroDevanagari.variable}`}>
+    <html lang="en" className={`${instrumentSerif.variable} ${newsreader.variable} ${bricolage.variable} ${caveat.variable} ${tiroDevanagari.variable} ${archivo.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }} />

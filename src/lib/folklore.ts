@@ -34,26 +34,38 @@ export interface TemplePhoto {
   caption: string;
 }
 
-/** The light a chapter of the story is told in: the page darkens and brightens with the story */
-export type TaleMood = 'day' | 'night' | 'lamp' | 'deep' | 'dawn';
+/** One telling of a part of the story, in the words it was shared in */
+export interface TaleTelling {
+  language: string;
+  text: string;
+}
+
+/** A word from the tellings: how it is said, and what it means */
+export interface TaleWord {
+  word: string;
+  say: string;
+  means: string;
+}
 
 export interface TaleChapter {
   id: string;
+  /** Short: it is set very large */
   title: string;
-  mood: TaleMood;
+  /** A line under the title */
+  sub: string;
   /** Key of the chapter's picture, in the deity's tale art */
   art: string;
   /** A line under the picture */
-  caption?: string;
-  /** A line from the story, set large at the top of the chapter */
-  quote?: string;
-  paragraphs: string[];
-  /** For a wide chapter: paragraphs set under the picture */
-  after?: string[];
-  /** The picture runs the full width, between the paragraphs */
+  caption: string;
+  /** This part of the story in each language it was shared in, cut where the English is cut */
+  tellings?: TaleTelling[];
+  /** The English of this part: a translation of the tellings, when there are any */
+  english: string[];
+  words?: TaleWord[];
+  /** A line from the Hindi translation, where it says more than the tellings do */
+  hindiNote?: { text: string; english: string };
+  /** The picture runs the full width, under the tellings set side by side */
   wide?: boolean;
-  /** Eyes in the dark around the chapter */
-  lurk?: boolean;
 }
 
 /** The story retold in pictures: short chapters, the picture beside each */
@@ -66,7 +78,8 @@ export interface Tale {
 export interface Deity {
   slug: string;
   name: string;
-  valley: string;
+  /** The region the deity belongs to, e.g. "Rawain Region" */
+  region: string;
   /** One line for cards, search results and link previews */
   summary: string;
   intro: string;
@@ -80,13 +93,13 @@ export const DEITIES: Deity[] = [
   {
     slug: 'pokhu-veer',
     name: 'Pokhu Veer',
-    valley: 'Yamuna Valley',
+    region: 'Rawain Region',
     summary:
-      'The god of justice of Naitwar, in the Yamuna Valley, and the story of the Brahmin who went up the ridge in a boy’s place.',
+      'The god of justice of Naitwar, in the Rawain Region, and the story of the Brahmin who went up the ridge in a boy’s place.',
     intro:
       'Pokhu Veer is worshipped at the ancient Pokhu Devta Temple in Naitwar village, in Uttarkashi district, Uttarakhand, and is revered as the god of justice. He shows his face to no one: nobody is allowed to see him, not even his priest.',
     facts: [
-      { label: 'Valley', value: 'Yamuna Valley' },
+      { label: 'Region', value: 'Rawain Region' },
       { label: 'Temple', value: 'Naitwar, Uttarkashi' },
       { label: 'Revered as', value: 'The god of justice' },
     ],
@@ -119,68 +132,91 @@ export const DEITIES: Deity[] = [
       chapters: [
         {
           id: 'the-demon',
-          title: 'The demon of the ridge',
-          mood: 'night',
+          title: 'The turns',
+          sub: 'A turn for every house',
           art: 'ridge',
-          caption: 'Up on the ridge, something waits',
-          lurk: true,
-          paragraphs: [
-            'Long ago, the story goes, Pokhu Veer was a demon, and he took human sacrifice.',
-            'The villages took turns. On the day it was a family’s turn, they had to give one person from their own household.',
+          caption: 'The ridge above the village, at night',
+          tellings: [
+            { language: 'Rawalti', text: 'पोखू बीर एक दंइत तु जु माणछू की बलि गीदातु। त गां पोड़ो बारी रऽ ती लागीं,जेई दिना जेईके बारी हऽ ती तेई आपड़े दारका बीड़ऽ एक झणो बली ले देणु जातु।' },
+            { language: 'Parvati', text: 'पोखू बीर एक दंइत तो जो मानशू की बलि गीनऽतो। त गां पोडी बारी रऽ ती लागीऐं,जेस दुसा जेसके बारी हऽ ती तेस आपडे दारा हागेई अक झणो बली ले देणो जातो ।' },
           ],
+          english: [
+            'Pokhu Veer was a demon who took human sacrifice. The villages took turns, and on the day it was a family’s turn, they had to give one person from their own household as the sacrifice.',
+          ],
+          words: [{ word: 'बारी', say: 'baari', means: 'a turn' }],
         },
         {
           id: 'the-guest',
-          title: 'Whose turn it was',
-          mood: 'lamp',
+          title: 'The guest',
+          sub: 'Whose turn it was',
           art: 'sorrow',
-          caption: 'The house whose turn it was',
-          paragraphs: [
-            'Once, a Brahmin from Gundiyat village, near Purola, went to Naitwar to visit his relatives. The house he stayed in was the one whose turn it was.',
-            'He found the whole family in sorrow. The mother of the son who was to be given sat weeping.',
-            'He asked what had happened. At first they would not say. When he pressed them, they told him.',
+          caption: 'Lamp-light, and a family in sorrow',
+          tellings: [
+            { language: 'Rawalti', text: 'एक दूसोड़्या गुंदियाट गां(पुरोउ) कु एक बामोण नईटाडी नौ,जेईका दारकऽ सु पाहूणा तू नऽयू थईना तिउकी बारी ती। ज सु तेखा पउची तिणी देक्यो कि दारकऽ पुंडा कुटुमदारी साम्म लुडमुडाई ती अर जेईकी बली नऽणी ती तेईकी बुया रूणी ती बेसीं। ज बामणेइ सादी त मोडियां की बताणु पडु।' },
+            { language: 'Parvati', text: 'अक दुसा गुंदियाट गां(पुरोउ) को अक बामोण नईटाडी नयो,जेस दारकऽ सो नयो तोउसऽ तिउकी बारी ती। ज सो तेइचे पउचो तिणी देक्यो कि दारकऽ पोडो बादया कुटुमदारी उंदराडिऐ ती अर जेसकी बली नऽणी ती तेसकी बुया लेरदी ती बोशीऐ। ज बामणेइ सादो त मोडियां की बताणो पऽडो।' },
+          ],
+          english: [
+            'Once, a Brahmin from Gundiyat village (Purola) went to Naitwar to visit relatives, and the house he stayed in was the one whose turn it was. When he got there, he saw the whole family in sorrow, and the mother of the son who was to be given sat weeping. The Brahmin asked what had happened. At first they would not say, but when he pressed them, they told him.',
+          ],
+          words: [
+            { word: 'नईटाडी', say: 'Naitadi', means: 'Naitwar' },
+            { word: 'बामोण', say: 'baamon', means: 'a Brahmin' },
+            { word: 'बुया', say: 'buya', means: 'mother' },
           ],
         },
         {
           id: 'the-seeds',
-          title: 'A handful of mustard seed',
-          mood: 'lamp',
+          title: 'Mustard seed',
+          sub: '“I will go in your son’s place.”',
           art: 'seeds',
           caption: 'Mustard seed, and nothing else',
-          quote: '“I will go in your son’s place.”',
-          paragraphs: [
-            'That is what the Brahmin said.',
-            'And he set off up the ridge, taking mustard seeds in his hand.',
+          tellings: [
+            { language: 'Rawalti', text: 'त बामणेई लाई मुई नउनु तेरे बेऽटा की जागा ले, त नऽई हऽयो सु बामोण हातोंदी लाया क दाणऽ गडाई किन।' },
+            { language: 'Parvati', text: 'त बामणेई गणी हांउ नऽशु स तेरे बऽटा की जागा ले, त नऽई हऽयो सो बामोण हातोंदा लाया क दाणऽ गीनी के।' },
           ],
+          english: ['Then the Brahmin said, “I will go in your son’s place.” And he set off, taking mustard seeds in his hand.'],
+          words: [{ word: 'लाया क दाणऽ', say: 'laaya ka daana', means: 'mustard seeds' }],
         },
         {
           id: 'the-ridge',
-          title: 'On the ridge',
-          mood: 'deep',
+          title: 'The ridge',
+          sub: 'Bound, where he stood',
           art: 'binding',
+          caption: 'On the ridge: the seeds, and the binding',
           wide: true,
-          lurk: true,
-          paragraphs: ['When he reached the top of the ridge, Pokhu Veer came at him from the mountain across.'],
-          after: ['But the Brahmin bound him there, with his tantra.'],
+          tellings: [
+            { language: 'Rawalti', text: 'जण्या सु धारा माथा पउचऽ ओईचा धारा पोड़ा पोखू बीर जा आयी तऽ बामोणेई तेई बानी दिं …' },
+            { language: 'Parvati', text: 'जशयाई सो धारा माथा पउचो आगाशी के पोखू बीर आश्यो बामणेई तेस तेईची बानी मारो …' },
+          ],
+          english: ['When he reached the top of the ridge, Pokhu Veer came at him from the mountain across, but the Brahmin bound him there.'],
+          words: [{ word: 'धार', say: 'dhaar', means: 'a mountain ridge' }],
+          hindiNote: {
+            text: 'बामण अपने तंत्र से पोखू वीर को वहीं बाँध देता है।',
+            english: 'The Brahmin binds Pokhu Veer there, with his tantra.',
+          },
         },
         {
           id: 'the-promise',
           title: 'Two promises',
-          mood: 'dawn',
+          sub: 'And a word given in return',
           art: 'promise',
           caption: 'Bound, at first light',
-          paragraphs: [
-            'He made Pokhu Veer promise that from then on he would never take a human sacrifice.',
-            'And in return, the Brahmin gave Pokhu Veer his word: in the times to come, those who do wrong, them he could take.',
+          tellings: [
+            { language: 'Rawalti', text: '… अर बचन मंगा लडायो तेईके कि ऐती पाछा तू मानशू कि बली ना गडालु, पोखू बीरऽ बचन दी पा कऽरी, आगु किन भाउ कोईकी बली ना गीदालु जु गलत हऽलो तेईकी गीदाई पा करऽलू' },
+            { language: 'Parvati', text: '… अर बचन मंगा लडायो तेसके कि ऐती पाछा तू मानशू कि बली ना गीनऽलो, पोखू हागऽ ऐशो बचन पू देयो कि आगु के भाउ कासयुं कि बली ना गीलऽलो जो गलत हऽलो तेसीकी गीनी सकऽलो।' },
           ],
+          english: [
+            'He made Pokhu Veer promise that from then on he would never take a human sacrifice. And in return, the Brahmin gave Pokhu Veer his word: in the times to come, those who do wrong, them he could take.',
+          ],
+          words: [{ word: 'बचन', say: 'bachan', means: 'a promise, one’s word' }],
         },
         {
           id: 'the-god',
-          title: 'The god nobody sees',
-          mood: 'day',
+          title: 'Today',
+          sub: 'The god nobody sees',
           art: 'temple',
           caption: 'The door at Naitwar',
-          paragraphs: [
+          english: [
             'Today Pokhu Veer is worshipped at the old Pokhu Devta Temple in Naitwar, and revered as the god of justice.',
             'He shows his face to no one. Nobody is allowed to see him, not even his priest.',
             'So his face is nowhere on this page. We have drawn the story, but never him: in these pictures he is only a storm, and eyes in the dark.',

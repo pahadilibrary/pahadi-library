@@ -21,14 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const deity = getDeity(slug);
   if (!deity) return {};
   const langs = languagesOf(deity).join(' and ');
-  const title = `${deity.name}: the folklore of the ${deity.valley}, in ${langs}, English & Hindi`;
+  const title = `${deity.name}: the folklore of the ${deity.region}, in ${langs}, English & Hindi`;
   const description = `${deity.summary} Read the story as the villages tell it, in ${langs}, with English and Hindi translations.`;
   const url = `${siteUrl}/folklore/${slug}`;
   const photo = deity.photos[0];
   return {
     title,
     description,
-    keywords: [deity.name, `${deity.name} story`, `${deity.name} devta`, `${deity.name} temple`, `${deity.name} folklore`, `${deity.valley} folk deity`, 'Uttarakhand folk deity', 'Himalayan folklore'],
+    keywords: [deity.name, `${deity.name} story`, `${deity.name} devta`, `${deity.name} temple`, `${deity.name} folklore`, `${deity.region} folk deity`, 'Uttarakhand folk deity', 'Himalayan folklore'],
     alternates: { canonical: url },
     openGraph: {
       title,
@@ -61,7 +61,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
       .filter((v) => v.sharedBy)
       .map((v) => ({ '@type': 'Person', name: v.sharedBy, ...(v.from ? { address: v.from } : {}) })),
     image: deity.photos.map((p) => `${siteUrl}${p.src}`),
-    spatialCoverage: { '@type': 'Place', name: `${deity.valley}, Uttarakhand, India` },
+    spatialCoverage: { '@type': 'Place', name: `${deity.region}, Uttarakhand, India` },
     isPartOf: { '@type': 'WebSite', name: 'Himalaya Folk', url: siteUrl },
     url,
   };
@@ -87,7 +87,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
 
       <header className="hf-wrap lore-head">
         <Link href="/folklore" className="lore-back">← All folklore</Link>
-        <span className="hf-label">{deity.valley}</span>
+        <span className="hf-label">{deity.region}</span>
         <h1 className="hf-h1">{deity.name}</h1>
         <dl className="hf-song-facts lore-facts">
           {deity.facts.map((f) => (
