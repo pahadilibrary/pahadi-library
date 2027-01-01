@@ -116,7 +116,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
           <p className="lore-note">
             <span className="hf-hand">a note</span>
             These stories are written down as they were shared. Every village tells them a little differently, and no
-            version here claims to be the right one. Know another version? <Link href="/contribute">Share it</Link>.
+            version here claims to be the right one. Know another version? <Link href="/contribute/story">Share it</Link>.
           </p>
         )}
       </header>
@@ -128,7 +128,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
             <h2 id="lore-caution-h" className="lore-caution-title">{deity.disclaimer.title}</h2>
             <div className="lore-caution-text">
               {deity.disclaimer.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-              <Link href="/contribute" className="lore-caution-link">Share another version →</Link>
+              <Link href="/contribute/story" className="lore-caution-link">Share another version →</Link>
             </div>
           </div>
         </aside>
@@ -157,7 +157,7 @@ export default async function DeityPage({ params }: { params: Promise<{ slug: st
       <section className="hf-wrap lore-invite">
         <p className="hf-hand">is it told differently in your village?</p>
         <h2 className="hf-h2">Share your version</h2>
-        <Link href="/contribute" className="hf-btn hf-btn--deodar">Share a story</Link>
+        <Link href="/contribute/story" className="hf-btn hf-btn--deodar">Share a story</Link>
       </section>
     </article>
   );

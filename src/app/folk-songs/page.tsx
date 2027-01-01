@@ -97,7 +97,7 @@ export default async function FolkSongsPage() {
           <div className="lore-invite folk-invite">
             <p className="hf-hand">an old song your grandmother sang?</p>
             <h2 className="hf-h2">Know a folk song from your village?</h2>
-            <Link href="/contribute" className="hf-btn hf-btn--deodar">Share a song</Link>
+            <Link href="/contribute/song" className="hf-btn hf-btn--deodar">Share a song</Link>
           </div>
         </div>
       </section>

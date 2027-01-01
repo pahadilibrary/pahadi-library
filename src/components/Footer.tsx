@@ -2,11 +2,14 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { LogoMark } from './Navbar';
 
 /** Every page ends at nightfall: the ridges rise and the archive closes under the stars. */
 export default function Footer() {
   const [email, setEmail] = useState('');
+  /* on the Contribute pages the ask is already the page itself */
+  const onContribute = usePathname()?.startsWith('/contribute') ?? false;
   const [subscribed, setSubscribed] = useState(false);
   const [error, setError] = useState('');
 
@@ -56,11 +59,13 @@ export default function Footer() {
           <path d="M15 3 A8 8 0 1 0 21 15 A6.5 6.5 0 0 1 15 3 Z" fill="currentColor" />
         </svg>
 
-        <div className="hf-night-cta">
-          <p className="hf-hand">a song your grandmother sang?</p>
-          <h2>Know a song from your village?</h2>
-          <Link href="/contribute" className="hf-btn hf-btn--gold">Share a song</Link>
-        </div>
+        {onContribute ? null : (
+          <div className="hf-night-cta">
+            <p className="hf-hand">a song your grandmother sang?</p>
+            <h2>Know a song from your village?</h2>
+            <Link href="/contribute/song" className="hf-btn hf-btn--gold">Share a song</Link>
+          </div>
+        )}
       </div>
 
       <div className="hf-night-grid">

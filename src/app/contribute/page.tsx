@@ -1,260 +1,115 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { SongDoorArt, StoryDoorArt } from '@/components/contribute/ContributeArt';
 
-import { useState } from 'react';
-import ScrollReveal from '@/components/ScrollReveal';
-import styles from './page.module.css';
+const siteUrl = 'https://himalayafolk.com';
+const description =
+  'Share a folk story, the lore of your village devta, or a Pahadi folk song with Himalaya Folk. Write it in your own language, with Hindi or English if you can.';
 
+export const metadata: Metadata = {
+  title: 'Contribute a story or a song',
+  description,
+  alternates: { canonical: `${siteUrl}/contribute` },
+  openGraph: {
+    title: 'Contribute a story or a song',
+    description,
+    url: `${siteUrl}/contribute`,
+    type: 'website',
+    siteName: 'Himalaya Folk',
+    images: [{ url: `${siteUrl}/images/og-default.jpg`, width: 1200, height: 630, alt: 'Contribute to Himalaya Folk' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Contribute a story or a song', description, images: [`${siteUrl}/images/og-default.jpg`] },
+};
+
+const DOORS = [
+  {
+    href: '/contribute/story',
+    no: 'Folklore',
+    title: 'A story, or a lore',
+    text: 'The tale of a devta, a place, a fair, a hero or a ghost, the way your village tells it. Write it in Hindi or English, in your own language, or both.',
+    asks: ['The story', 'In your language', 'Your name & region, if you like'],
+    cta: 'Share a story',
+    Art: StoryDoorArt,
+  },
+  {
+    href: '/contribute/song',
+    no: 'Songs',
+    title: 'A song',
+    text: 'The lyrics of a folk song you know, from a wedding, the fields or your own family. Found a mistake in a song already here? Send the correction the same way.',
+    asks: ['The lyrics', 'A translation, if you have one', 'Where it is sung'],
+    cta: 'Share a song',
+    Art: SongDoorArt,
+  },
+];
+
+const STEPS = [
+  { title: 'You share it', text: 'In any language, in a few lines or many. Nothing in the story form is required.' },
+  { title: 'We read it, and write it down', text: 'We check it, translate it into English and Hindi, and keep your own words as you gave them.' },
+  { title: 'It joins the archive', text: 'On the site, and sometimes on Instagram. Your name goes with it only if you say so.' },
+];
 
 export default function ContributePage() {
-  const [form, setForm] = useState({
-    contributor_name: '',
-    contributor_village: '',
-    song_name: '',
-    occasion: '',
-    lyrics_pahadi: '',
-    lyrics_hindi: '',
-    lyrics_english: '',
-    cultural_context: '',
-    youtube_link: '',
-    email: '',
-  });
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState('');
-
-  function update(field: string, value: string) {
-    setForm(prev => ({ ...prev, [field]: value }));
-  }
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const website = String(new FormData(e.currentTarget).get('website') ?? '');
-    setSubmitting(true);
-    setError('');
-
-    // Combine lyrics into a structured format for the API
-    const lyricsparts: string[] = [];
-    if (form.lyrics_pahadi.trim()) lyricsparts.push(`[PAHADI]\n${form.lyrics_pahadi.trim()}`);
-    if (form.lyrics_hindi.trim()) lyricsparts.push(`[HINDI]\n${form.lyrics_hindi.trim()}`);
-    if (form.lyrics_english.trim()) lyricsparts.push(`[ENGLISH]\n${form.lyrics_english.trim()}`);
-
-    const payload = {
-      contributor_name: form.contributor_name,
-      contributor_village: form.contributor_village,
-      song_name: form.song_name,
-      occasion: form.occasion,
-      lyrics: lyricsparts.join('\n\n'),
-      cultural_context: form.cultural_context,
-      youtube_link: form.youtube_link,
-      email: form.email,
-      website,
-    };
-
-    const res = await fetch('/api/submissions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (res.ok) {
-      setSubmitted(true);
-    } else {
-      const data = await res.json();
-      setError(data.error || 'Something went wrong. Please try again.');
-    }
-    setSubmitting(false);
-  }
-
   return (
     <>
-      {/* Banner */}
-      <section className="inset-banner">
-        <img
-          src="/images/IMG_20250412_151357706.jpg"
-          alt="Himalayan village with prayer flags"
-        />
-        <div className="banner-content">
-          <p className="tagline">Share Your Knowledge</p>
-          <h1>Contribute a Song</h1>
+      <section className="hf-page-head cb-head">
+        <div className="hf-wrap">
+          <span className="hf-label">Contribute</span>
+          <h1 className="hf-h1">Tell us what you remember</h1>
+          <p className="hf-lede">
+            Himalaya Folk is written by the people who remember. A story your grandmother told, the lore of your village devta,
+            a song from a wedding: choose one, and share it the way it was told to you.
+          </p>
+          <p className="hf-hand cb-head-note" aria-hidden="true">every village remembers something</p>
         </div>
       </section>
 
-      <div className={styles.contributeBody}>
-        {/* Guidelines */}
-        <ScrollReveal>
-          <div className={styles.contributeGuidelines}>
-            <h2>How to Contribute</h2>
-            <p>
-              Himalaya Folk is built by the community. If you know a Pahadi song — from your village, your family, or your own memory — we want to hear from you.
-            </p>
-            <p>You can contribute in two ways:</p>
-            <ul>
-              <li><strong>Submit a new song</strong> — share original lyrics, translations, and any cultural context you know.</li>
-              <li><strong>Correct an existing translation</strong> — if you find a mistake in any song on the archive, submit a correction with your reasoning and a proper reference.</li>
-            </ul>
-            <p>
-              Please provide clear reasons and references when suggesting corrections. All contributions are credited to you with your name and village.
-            </p>
+      <section className="hf-wrap cb-doors" aria-label="What would you like to share?">
+        {DOORS.map(({ href, no, title, text, asks, cta, Art }) => (
+          <Link key={href} href={href} className="cb-door">
+            <span className="cb-door-mat">
+              <Art className="cb-door-art" title={false} />
+            </span>
+            <span className="cb-door-body">
+              <span className="hf-card-no">{no}</span>
+              <span className="cb-door-title">{title}</span>
+              <span className="cb-door-text">{text}</span>
+              <span className="cb-door-asks">
+                {asks.map((a) => (
+                  <span key={a} className="cb-chip">{a}</span>
+                ))}
+              </span>
+              <span className="hf-btn hf-btn--deodar cb-door-btn">
+                {cta} <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <div className="hf-roof" aria-hidden="true" />
+      <section className="hf-wool cb-steps-band">
+        <div className="hf-wrap">
+          <div className="hf-section-head">
+            <div>
+              <span className="hf-label">After you share</span>
+              <h2 className="hf-h2">How it reaches the archive</h2>
+            </div>
           </div>
-        </ScrollReveal>
-
-        {/* Form */}
-        <ScrollReveal>
-          <div className={styles.contributeForm}>
-            <h2>Submit a Song</h2>
-
-            {submitted ? (
-              <div className={styles.successMessage}>
-                <h3>Thank You!</h3>
-                <p>Your song has been submitted successfully. We will review it and add it to the archive soon.</p>
-                <button
-                  onClick={() => { 
-                    setSubmitted(false); 
-                    setForm({ 
-                      contributor_name: '', 
-                      contributor_village: '', 
-                      song_name: '', 
-                      occasion: '', 
-                      lyrics_pahadi: '',
-                      lyrics_hindi: '',
-                      lyrics_english: '',
-                      cultural_context: '', 
-                      youtube_link: '', 
-                      email: '' 
-                    }); 
-                  }}
-                  className={styles.buttonOutline}
-                >
-                  Submit Another Song
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-                {/* Spam trap: hidden from people, bots fill it in */}
-                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
-                  <label>
-                    Website
-                    <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
-                  </label>
-                </div>
-                <div className={styles.formGrid}>
-                  <div className={styles.formField}>
-                    <label>Your Name *</label>
-                    <input 
-                      type="text" 
-                      placeholder="Full name" 
-                      value={form.contributor_name} 
-                      onChange={e => update('contributor_name', e.target.value)} 
-                      required 
-                    />
-                  </div>
-                  <div className={styles.formField}>
-                    <label>Village / Town</label>
-                    <input 
-                      type="text" 
-                      placeholder="Where are you from?" 
-                      value={form.contributor_village} 
-                      onChange={e => update('contributor_village', e.target.value)} 
-                    />
-                  </div>
-                  <div className={styles.formField}>
-                    <label>Song Name *</label>
-                    <input 
-                      type="text" 
-                      placeholder="Name of the song" 
-                      value={form.song_name} 
-                      onChange={e => update('song_name', e.target.value)} 
-                      required 
-                    />
-                  </div>
-                  <div className={styles.formField}>
-                    <label>Occasion</label>
-                    <select value={form.occasion} onChange={e => update('occasion', e.target.value)}>
-                      <option value="">Select an occasion</option>
-                      <option value="Wedding">Wedding</option>
-                      <option value="Harvest / Agricultural">Harvest / Agricultural</option>
-                      <option value="Holi">Holi</option>
-                      <option value="Ritual / Devotional">Ritual / Devotional</option>
-                      <option value="Spring / Seasonal">Spring / Seasonal</option>
-                      <option value="Longing / Separation">Longing / Separation</option>
-                      <option value="Work Song">Work Song</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>Lyrics in Pahadi *</label>
-                  <textarea 
-                    rows={6} 
-                    placeholder="Write the lyrics in the original language…" 
-                    value={form.lyrics_pahadi} 
-                    onChange={e => update('lyrics_pahadi', e.target.value)} 
-                  />
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>Lyrics in Hindi (optional)</label>
-                  <textarea 
-                    rows={4} 
-                    placeholder="Hindi translation, if you have one…" 
-                    value={form.lyrics_hindi} 
-                    onChange={e => update('lyrics_hindi', e.target.value)} 
-                  />
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>Lyrics in English (optional)</label>
-                  <textarea 
-                    rows={4} 
-                    placeholder="English translation of this song ..." 
-                    value={form.lyrics_english} 
-                    onChange={e => update('lyrics_english', e.target.value)} 
-                  />
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>Cultural Context / Notes</label>
-                  <textarea 
-                    rows={4} 
-                    placeholder="When is this song traditionally sung? Any stories behind it?" 
-                    value={form.cultural_context} 
-                    onChange={e => update('cultural_context', e.target.value)} 
-                  />
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>YouTube Link (optional)</label>
-                  <input 
-                    type="url" 
-                    placeholder="https://youtube.com/..." 
-                    value={form.youtube_link} 
-                    onChange={e => update('youtube_link', e.target.value)} 
-                  />
-                </div>
-
-                <div className={`${styles.formField} ${styles.formFieldFullWidth}`}>
-                  <label>Email (optional — for follow-up)</label>
-                  <input 
-                    type="email" 
-                    placeholder="your@email.com" 
-                    value={form.email} 
-                    onChange={e => update('email', e.target.value)} 
-                  />
-                </div>
-
-                {error && <p className={styles.errorMessage}>{error}</p>}
-
-                <div className={styles.submitContainer}>
-                  <button type="submit" className={styles.buttonFilled} disabled={submitting}>
-                    {submitting ? 'Submitting...' : 'Submit Song'}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </ScrollReveal>
-      </div>
+          <ol className="cb-steps">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="cb-step">
+                <span className="hf-hand cb-step-no" aria-hidden="true">{i + 1}</span>
+                <h3 className="cb-step-title">{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="cb-steps-note">
+            Want to see what others have shared? Read the <Link href="/folklore">folklore</Link> and the{' '}
+            <Link href="/songs">songs</Link>.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

@@ -97,7 +97,7 @@ export default function SongsPage() {
           {loaded && filtered.length === 0 && (
             <div className="hf-empty">
               No songs match your search. Know one that isn&apos;t here?{' '}
-              <Link href="/contribute">Share it with us</Link>.
+              <Link href="/contribute/song">Share it with us</Link>.
             </div>
           )}
         </div>

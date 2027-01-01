@@ -369,7 +369,7 @@ export default function FolkStoryPage({
           <>
             <h2 id="fs-next-title" className="fs-next-title">Still being gathered</h2>
             <p className="fs-next-text">Know an old song from your village? It could be the next one in this book.</p>
-            <Link href="/contribute" className="hf-btn hf-btn--ghost">Share a song</Link>
+            <Link href="/contribute/song" className="hf-btn hf-btn--ghost">Share a song</Link>
           </>
         )}
       </section>

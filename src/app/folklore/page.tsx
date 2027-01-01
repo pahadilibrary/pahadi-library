@@ -71,7 +71,7 @@ export default function FolklorePage() {
       <section className="hf-wrap lore-invite">
         <p className="hf-hand">a devta your village tells of?</p>
         <h2 className="hf-h2">Know a story from your village?</h2>
-        <Link href="/contribute" className="hf-btn hf-btn--deodar">Share a story</Link>
+        <Link href="/contribute/story" className="hf-btn hf-btn--deodar">Share a story</Link>
       </section>
     </div>
   );
