@@ -1,7 +1,19 @@
+import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import type { Deity } from '@/lib/folklore';
 import { TALE_ART } from '@/components/folklore';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+/** Paragraphs of a telling, split on blank lines */
+function paras(text: string): string[] {
+  return text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+}
+
+/** "A", "A and B", "A, B and C" */
+function list(items: string[]): string {
+  return items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
 
 /**
  * A deity's story, part by part, set like an exhibition catalogue: each part
@@ -16,10 +28,15 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'
  */
 export default function DeityTale({ deity, readHref }: { deity: Deity; readHref: string }) {
   const tale = deity.tale;
-  const art = TALE_ART[deity.slug];
-  if (!tale || !art) return null;
+  const art = TALE_ART[deity.slug] ?? {};
+  if (!tale) return null;
   const langs = [...new Set(deity.stories.flatMap((s) => s.versions.map((v) => v.language)))];
+  /* languages set beside the tellings that are translations of them, like Hindi */
+  const besides = [...new Set(tale.chapters.flatMap((c) => c.tellings?.map((t) => t.language) ?? []))].filter((l) => !langs.includes(l));
+  const label = langs.length ? `The story, in ${list(langs)}, with ${list([...besides, 'English'])}` : 'The story';
   const last = ROMAN[tale.chapters.length - 1] ?? String(tale.chapters.length);
+  const readAll =
+    langs.length > 1 ? 'Read both tellings in full, with Hindi ↓' : `Read it in full, in ${langs[0] ?? 'its language'}, with English and Hindi ↓`;
   let side = 0;
 
   return (
@@ -50,14 +67,15 @@ export default function DeityTale({ deity, readHref }: { deity: Deity; readHref:
 
       <header className="tale-open">
         <div className="hf-wrap">
-          <span className="tale-label">The story{langs.length ? <>, in {langs.join(' and ')}, with English</> : null}</span>
+          <span className="tale-label">{label}</span>
           <h2 id="tale-title" className="tale-title">{tale.title}</h2>
           <p className="tale-dek">{tale.dek}</p>
         </div>
       </header>
 
       {tale.chapters.map((c, i) => {
-        const Art = art[c.art];
+        const Art = c.art ? art[c.art] : undefined;
+        const cols = (c.tellings?.length ?? 0) + 1;
         const n = ROMAN[i] ?? String(i + 1);
         const flip = !c.wide && side++ % 2 === 1;
         return (
@@ -74,11 +92,13 @@ export default function DeityTale({ deity, readHref }: { deity: Deity; readHref:
                 <p className="tale-sub">{c.sub}</p>
               </header>
 
-              <div className="tale-words">
+              <div className="tale-words" style={{ '--tale-cols': cols } as CSSProperties}>
                 {c.tellings?.map((t) => (
                   <div key={t.language} className="tale-tell">
                     <span className="tale-rail">{t.language}</span>
-                    <p className="tale-dev">{t.text}</p>
+                    <div>
+                      {paras(t.text).map((p, j) => <p key={j} lang="hi" className="tale-dev">{p}</p>)}
+                    </div>
                   </div>
                 ))}
                 <div className={`tale-tell is-en${c.tellings?.length ? '' : ' is-alone'}`}>
@@ -110,14 +130,26 @@ export default function DeityTale({ deity, readHref }: { deity: Deity; readHref:
                 ) : null}
               </div>
 
-              {Art ? (
-                <figure className="tale-plate">
+              {Art || c.photo ? (
+                <figure className={`tale-plate${c.photo ? ' is-photo' : ''}`}>
                   <div className="tale-frame">
-                    <Art className="tale-art-svg" />
+                    {c.photo ? (
+                      <Image
+                        src={c.photo.src}
+                        width={c.photo.width}
+                        height={c.photo.height}
+                        alt={c.photo.alt}
+                        className="tale-art-svg tale-photo"
+                        sizes={c.wide ? '(max-width: 860px) 100vw, 1200px' : '(max-width: 860px) 100vw, 640px'}
+                      />
+                    ) : Art ? (
+                      <Art className="tale-art-svg" />
+                    ) : null}
                   </div>
                   <figcaption>
-                    <span className="tale-no">Plate {n}</span>
+                    <span className="tale-no">Plate {n}{c.photo ? ' · Photograph' : ''}</span>
                     {c.caption}
+                    {c.photo?.credit ? <span className="tale-credit">{c.photo.credit}</span> : null}
                   </figcaption>
                 </figure>
               ) : null}
@@ -126,13 +158,27 @@ export default function DeityTale({ deity, readHref }: { deity: Deity; readHref:
         );
       })}
 
+      {tale.afterword ? (
+        <section className="tale-after" aria-labelledby="tale-after-h">
+          <div className="hf-wrap tale-after-in">
+            <span className="tale-no">After the story</span>
+            <h3 id="tale-after-h" className="tale-after-h">{tale.afterword.title}</h3>
+            <div className="tale-after-text">
+              {tale.afterword.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
+              {tale.afterword.source ? <p className="tale-after-source">{tale.afterword.source}</p> : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <footer className="tale-end">
         <div className="hf-wrap">
           <p>
-            That is the story as it was shared with us{langs.length ? <>, in {langs.join(' and ')}</> : null}. Every
-            village tells it a little differently.
+            That is the story as it was shared with us{langs.length ? <>, in {list(langs)}</> : null}.
+            {deity.disclaimer ? null : ' Every village tells it a little differently.'}
           </p>
-          <a href={readHref}>Read both tellings in full, with Hindi ↓</a>
+          {deity.disclaimer ? <p className="tale-end-caution">{deity.disclaimer.short}</p> : null}
+          <a href={readHref}>{readAll}</a>
         </div>
       </footer>
     </section>
